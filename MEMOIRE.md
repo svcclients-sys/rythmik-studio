@@ -28,6 +28,11 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - Projet : HyperFrames, Remotion, icônes Fluent 3D, banque de sons Mixkit (public/sons), Impeccable, Motion Skills, GSAP skills, claude-video-vision (Whisper local, rien envoyé chez Google).
 - Claude Mem : installé le 18/12/2026, mémoire locale, synchronisation cloud et télémétrie désactivées.
 
+## Sauvegarde
+- Dépôt privé GitHub svcclients-sys/rythmik-studio, créé le 18/12/2026. Contenu : projet, mémoire Claude Mem (memoire/claude-mem.db), règles.
+- Nouvelle session : `bash outils/installer.sh`. Fin de travail : `bash outils/sauver_memoire.sh`.
+- Les fichiers de voix privés ne sont JAMAIS mis dans le dépôt : il faut les renvoyer en pièce jointe s'il faut cloner la voix à nouveau.
+
 ## À faire ensuite
 - Googjet « Retard de 3 h : jusqu'à 600 € » avec le moteur Pro.
 - Fally vs Ferré Gola (clash).
