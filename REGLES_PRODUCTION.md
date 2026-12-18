@@ -14,6 +14,10 @@
 3. **Séquences** d'explication : une idée par séquence et une question d'interaction (sondage 1 ou 2) au milieu.
 4. **Question finale** pour les commentaires, puis la carte de fin de la marque (site écrit en entier : www.rythmikhits.com ou www.googjet.com).
 
+## Formats validés en plus (voir REFERENCES.md)
+- Googjet « destination sous-cotée » avec images réelles libres, « X vs Y », listes de 10, carte-titre, histoire « Ne fais jamais… ».
+- Sous-titres de 2 à 4 mots, mot clé en jaune ; titre fixe en haut ; « Enregistre cette vidéo » au milieu.
+
 ## Rendu
 - Style 3D : icônes 3D Fluent (licence MIT), perspective, sol, particules, texte en relief, grain et vignette.
 - Pas de photos de paparazzi. Pas de photos d'enfants d'artistes.

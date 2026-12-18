@@ -10,5 +10,7 @@ remotion/public/sons/*
 *.mp4
 # Privé : ne jamais envoyer
 voix/
+
 .env
 **/.env
+voix-reference/

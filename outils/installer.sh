@@ -13,6 +13,12 @@ mkdir -p "$R/vendor" && cd "$R/vendor"
 (cd claude-video-vision/mcp-server && npm ci --silent && npm run build --silent)
 mkdir -p ~/.claude-video-vision
 echo '{ "backend": "local", "whisper_engine": "python", "whisper_model": "small" }' > ~/.claude-video-vision/config.json
+# 3b. Voix clonée : référence propre (sans données personnelles)
+mkdir -p "$R/voix/moi" && cp "$R/voix-reference/reference.wav" "$R/voix/moi/reference.wav"
+# 3c. Outils supplémentaires (styles 3D, catalogue)
+[ -d doorlessai_explainer-video ] || git clone -q --depth 1 https://github.com/doorlessai/explainer-video.git doorlessai_explainer-video
+mkdir -p ~/.cache/doorlessai && ln -sfn "$R/vendor/doorlessai_explainer-video" ~/.cache/doorlessai/explainer-video
+pip install -q mediapipe opencv-python-headless || true
 # 4. Claude Mem (local, sans cloud ni télémétrie) + restauration de la mémoire
 export CLAUDE_MEM_ONLINE_OPTIN=false
 npx -y claude-mem@latest install --ide claude-code --provider claude --runtime worker --no-auto-start < /dev/null

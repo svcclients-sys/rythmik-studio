@@ -9,7 +9,8 @@ import torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
 out, takes, todo = Path(sys.argv[1]), int(sys.argv[2]), json.loads(Path(sys.argv[3]).read_text())
-ref = Path(__file__).resolve().parent.parent.parent / "voix/moi/reference.wav"
+import os
+ref = Path(os.environ.get("VOIX_REF") or Path(__file__).resolve().parent.parent.parent / "voix/moi/reference.wav")
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 for i, text in todo:
     for k in range(takes):

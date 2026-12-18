@@ -10,6 +10,12 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - Outil de veille des tendances : tools/veille/veille.py (YouTube cette semaine et Google Trends FR).
 - Serveur Postiz (publication gratuite) : out/serveur/install_postiz.sh et GUIDE_SERVEUR.md. Pas encore installé : on attend que l'utilisateur loue le serveur.
 
+## Voix
+- Référence de clonage = extrait « propre » de la voix de l'utilisateur (la fin du fichier, 25 s, sans nom, famille ni adresse) : voix-reference/reference.wav dans le dépôt, copiée vers voix/moi/reference.wav. Testée le 18/12 : bonne qualité. « Googjet » doit toujours être écrit phonétiquement pour le clonage.
+
+## Vidéos de référence
+- 9 vidéos analysées le 18/12 → REFERENCES.md (formats voyage, X vs Y, listes de 10, carte-titre, histoire). Toujours garder notre structure.
+
 ## Erreurs passées → leçons
 - Accroches faibles et phrases pas fluides → question choc dès la 1re seconde, une idée par plan.
 - Sons aléatoires (whoosh, pop, tic sur chaque plan) → l'utilisateur les a trouvés « bizarres ». Un son seulement sur un événement visible.
@@ -27,6 +33,8 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 ## Outils installés
 - Projet : HyperFrames, Remotion, icônes Fluent 3D, banque de sons Mixkit (public/sons), Impeccable, Motion Skills, GSAP skills, claude-video-vision (Whisper local, rien envoyé chez Google).
 - Claude Mem : installé le 18/12/2026, mémoire locale, synchronisation cloud et télémétrie désactivées.
+- 18/12 (suite) : effects (56 effets, plutôt pour des vidéos face caméra), bang-motion (titres animés), explainer-styles-3d (133 styles de chaînes virales, dans vendor/doorlessai_explainer-video), faceless-* (shorts sans visage ; ses parties payantes ElevenLabs et fal ne sont pas utilisées), catalogue awesome-claude-video-skills (710 outils).
+- Images réelles libres : vidéos Mixkit (mixkit.co/free-stock-video). Pexels et Pixabay sont bloqués depuis le conteneur.
 
 ## Sauvegarde
 - Dépôt privé GitHub svcclients-sys/rythmik-studio, créé le 18/12/2026. Contenu : projet, mémoire Claude Mem (memoire/claude-mem.db), règles.
