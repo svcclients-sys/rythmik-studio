@@ -1,0 +1,13 @@
+[
+ {"id":"hook","sec":4,"text":"Un label donne 500 000 euros à un rappeur. Un cadeau ? Pas exactement."},
+ {"id":"situation","sec":6,"text":"Prenons un jeune artiste qui signe son premier gros contrat. Son label lui verse une avance de 500 000 euros."},
+ {"id":"train","sec":4,"text":"Il achète une voiture, déménage, et change de train de vie."},
+ {"id":"explication","sec":5,"text":"Mais cette avance est généralement récupérable sur les revenus prévus par son contrat."},
+ {"id":"frais","sec":6,"text":"Le label investit également dans la production, les clips et la promotion. Certains de ces frais peuvent aussi être récupérables."},
+ {"id":"calcul","sec":5,"text":"Imaginons que son contrat lui permette de toucher 100 000 euros de royalties par an."},
+ {"id":"attente","sec":6,"text":"Si ces royalties servent entièrement à récupérer son avance, il pourrait attendre cinq ans avant de recevoir de nouvelles royalties."},
+ {"id":"retournement","sec":6,"text":"Voilà pourquoi un artiste peut afficher une vie de millionnaire, sans recevoir immédiatement l'argent généré par ses chansons."},
+ {"id":"conclusion","sec":5,"text":"Signer un gros contrat, ce n'est pas forcément devenir riche. Tout dépend des conditions."},
+ {"id":"signature","sec":4,"text":"Rythmik Hits te dévoile les coulisses de l'industrie musicale."},
+ {"id":"outro","sec":4,"text":"Abonne-toi pour découvrir la suite, et retrouve la playlist en bio !"}
+]

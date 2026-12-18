@@ -1,0 +1,10 @@
+[
+ {"id":"hook","sec":4,"text":"Ton son a fait 999 écoutes en un an sur Spotify ? Il ne rapporte rien."},
+ {"id":"regle","sec":6,"text":"Depuis avril 2024, un titre doit atteindre au moins 1 000 écoutes sur les douze derniers mois pour générer des royalties d'enregistrement."},
+ {"id":"auditeurs","sec":4,"text":"Il faut aussi un nombre minimum d'auditeurs différents, que Spotify garde secret."},
+ {"id":"argent","sec":5,"text":"L'argent de ces petits titres n'est pas supprimé : il est redistribué aux titres qui passent la barre."},
+ {"id":"chiffre","sec":4,"text":"Selon Spotify, 99,5 % des écoutes concernent déjà des titres au-dessus de ce seuil."},
+ {"id":"question","sec":4,"text":"Toi, tu trouves ça juste pour les petits artistes ? Dis-le en commentaire."},
+ {"id":"signature","sec":3,"text":"Rythmik Hits te dévoile les coulisses de l'industrie musicale."},
+ {"id":"outro","sec":3,"text":"Abonne-toi, et retrouve la playlist en bio !"}
+]

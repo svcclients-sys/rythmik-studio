@@ -1,0 +1,38 @@
+[
+ {
+  "id": "hook",
+  "part": "hook",
+  "sec": 3,
+  "text": "Rome sans payer les musées ? Note ces deux dimanches."
+ },
+ {
+  "id": "payant",
+  "part": "probleme",
+  "sec": 4,
+  "text": "Colisée, Vatican, Forum : tout est payant. Sauf certains dimanches."
+ },
+ {
+  "id": "premier",
+  "part": "solution",
+  "sec": 6,
+  "text": "Le premier dimanche du mois, musées et sites de l'État italien sont gratuits, Colisée compris. Places limitées."
+ },
+ {
+  "id": "vatican",
+  "part": "surprise",
+  "sec": 6,
+  "text": "Les Musées du Vatican, eux, c'est le dernier dimanche. Pourquoi ? C'est un autre pays !"
+ },
+ {
+  "id": "pub",
+  "part": "pub",
+  "sec": 5,
+  "text": "Vol et hôtel sur www.googjet.com, ta playlist sur www.rythmikhits.com."
+ },
+ {
+  "id": "outro",
+  "part": "cta",
+  "sec": 3,
+  "text": "Envoie ça à ton binôme de voyage !"
+ }
+]

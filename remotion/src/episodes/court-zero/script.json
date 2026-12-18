@@ -1,0 +1,10 @@
+[
+ {"id":"hook","sec":4,"text":"Un million d'écoutes sur Spotify. Tu crois que l'artiste est devenu riche ? Pas forcément."},
+ {"id":"situation","sec":5,"text":"Imaginons que ce million d'écoutes génère 3 000 euros. L'argent passe d'abord par le label ou le distributeur."},
+ {"id":"quinze","sec":4,"text":"Avec un contrat à 15 %, le rappeur ne touche que 450 euros."},
+ {"id":"avance","sec":5,"text":"Et si son label lui a versé une avance récupérable, ces 450 euros servent d'abord à la rembourser."},
+ {"id":"resultat","sec":4,"text":"Résultat : un million d'écoutes, et potentiellement zéro euro sur son compte."},
+ {"id":"question","sec":4,"text":"Toi, tu signerais en label, ou tu resterais indépendant ? Dis-le en commentaire."},
+ {"id":"signature","sec":3,"text":"Rythmik Hits te dévoile les coulisses de l'industrie musicale."},
+ {"id":"outro","sec":3,"text":"Abonne-toi, et retrouve la playlist en bio !"}
+]

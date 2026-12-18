@@ -1,0 +1,11 @@
+[
+ {"id": "hook", "part": "hook", "sec": 3, "text": "Le Colisée, gratuit ? Oui. Un jour par mois."},
+ {"id": "lea", "part": "probleme", "sec": 4, "text": "Léa part à Rome. Elle regarde les prix. Tout est payant."},
+ {"id": "sauf", "part": "solution", "sec": 2, "text": "Sauf le premier dimanche du mois."},
+ {"id": "gratuit", "part": "solution", "sec": 4, "text": "Ce jour-là, les sites de l'État sont gratuits. Colisée compris."},
+ {"id": "places", "part": "solution", "sec": 2, "text": "Mais les places partent vite."},
+ {"id": "vatican", "part": "surprise", "sec": 2, "text": "Et le Vatican ? Pas le même jour."},
+ {"id": "dernier", "part": "surprise", "sec": 4, "text": "Lui, c'est le dernier dimanche. Normal : c'est un autre pays."},
+ {"id": "deux", "part": "cta", "sec": 3, "text": "Léa organise son voyage. Deux dimanches, zéro billet."},
+ {"id": "pub", "part": "pub", "sec": 3, "text": "Vol et hôtel sur www.googjet.com."}
+]

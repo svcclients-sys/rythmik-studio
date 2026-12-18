@@ -1,0 +1,57 @@
+[
+ {
+  "id": "hook",
+  "sec": 4,
+  "text": "C'est quoi, le vrai rôle d'un manager ? Libérer l'artiste, pour qu'il ne pense qu'à sa musique."
+ },
+ {
+  "id": "buzz",
+  "sec": 7,
+  "text": "Imagine un jeune rappeur qui commence à exploser. Les propositions tombent de partout : une salle veut le programmer, une marque veut l'habiller, un label veut le signer."
+ },
+ {
+  "id": "piege",
+  "sec": 5,
+  "text": "Le problème ? Il dit oui à tout, sans lire un seul contrat. C'est là que le manager entre en jeu."
+ },
+ {
+  "id": "job",
+  "sec": 7,
+  "text": "Son boulot : trier les offres, dire non aux mauvaises, négocier de meilleurs cachets, trouver des concerts, et monter une équipe autour de l'artiste."
+ },
+ {
+  "id": "prod",
+  "sec": 6,
+  "text": "Attention : un manager, ce n'est pas un producteur. Le producteur paie l'enregistrement… et en échange, l'enregistrement lui appartient."
+ },
+ {
+  "id": "commission",
+  "sec": 7,
+  "text": "Le manager, lui, n'investit rien. Il touche une commission : un pourcentage de ce que gagne l'artiste. Si l'artiste ne gagne rien, le manager non plus."
+ },
+ {
+  "id": "loi",
+  "sec": 7,
+  "text": "En France, quand il agit comme agent artistique, la loi plafonne sa commission : 10 % maximum, et jusqu'à 15 % s'il gère aussi le développement de carrière."
+ },
+ {
+  "id": "exemples",
+  "sec": 9,
+  "text": "Exemple : sur un concert payé 500 euros, ça fait 50 à 75 euros. Sur un showcase à 10 000 euros, 1 000 à 1 500. Et sur une grande salle à 100 000 euros, 10 000 à 15 000."
+ },
+ {
+  "id": "bilan",
+  "sec": 4,
+  "text": "En bref : le producteur avance l'argent, le manager fait avancer la carrière."
+ },
+ {
+  "id": "cta",
+  "sec": 4,
+  "text": "Et toi, tu préfères être manager ou producteur ? Réponds en commentaire !"
+ },
+ {
+  "id": "outro",
+  "sec": 4,
+  "text": "La playlist est dispo en bio, et abonne-toi à la chaîne YouTube Rythmik Hits !"
+ }
+]

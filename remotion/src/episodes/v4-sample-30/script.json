@@ -1,0 +1,38 @@
+[
+ {
+  "id": "hook",
+  "part": "hook",
+  "sec": 3,
+  "text": "Tu as samplé un vieux son sans demander ? Attention."
+ },
+ {
+  "id": "piege",
+  "part": "probleme",
+  "sec": 5,
+  "text": "Même deux secondes de boucle ont des propriétaires : un label et des auteurs."
+ },
+ {
+  "id": "etapes",
+  "part": "solution",
+  "sec": 8,
+  "text": "Avant de sortir ton son : un, l'accord du label. Deux, celui des auteurs. Trois, tout par écrit."
+ },
+ {
+  "id": "pastiche",
+  "part": "surprise",
+  "sec": 4,
+  "text": "Depuis avril 2026, la justice européenne admet le pastiche, s'il dialogue avec l'œuvre."
+ },
+ {
+  "id": "pub",
+  "part": "pub",
+  "sec": 5,
+  "text": "Tes playlists sur www.rythmikhits.com, ton voyage concert sur www.googjet.com."
+ },
+ {
+  "id": "outro",
+  "part": "cta",
+  "sec": 3,
+  "text": "Ça t'est déjà arrivé ? Dis-le en commentaire !"
+ }
+]

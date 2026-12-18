@@ -1,0 +1,36 @@
+# Règles de production — Rythmik Hits & Googjet (mises à jour le 18/12/2026)
+
+## Thèmes
+- **INTERDIT : les thèmes type « Rome / bons plans musée / tourisme classique ».** Ils ne font pas de vues. Ne plus jamais les refaire.
+- Googjet : astuces d'aéroport et de réservation (quand réserver, bagage cabine, correspondances, retards et indemnités, surbooking).
+- Rythmik Hits :
+  - clashs publics ;
+  - droits musicaux que l'industrie n'aime pas voir dévoilés ;
+  - mystique traité en « **Rumeur ou réalité ?** ». On n'affirme jamais qu'un artiste réel appartient à une société secrète ou diabolique.
+
+## Structure obligatoire (moteur Pro : src/pro/Pro.tsx)
+1. **Teaser** : défilé très rapide de toutes les séquences, environ 0,25 s chacune.
+2. **Question choc**, puis **cloche 🔔** et « ACTIVE LA CLOCHE ».
+3. **Séquences** d'explication : une idée par séquence et une question d'interaction (sondage 1 ou 2) au milieu.
+4. **Question finale** pour les commentaires, puis la carte de fin de la marque (site écrit en entier : www.rythmikhits.com ou www.googjet.com).
+
+## Rendu
+- Style 3D : icônes 3D Fluent (licence MIT), perspective, sol, particules, texte en relief, grain et vignette.
+- Pas de photos de paparazzi. Pas de photos d'enfants d'artistes.
+
+## Son
+- **Aucun son sans signification.** Un son ne joue que sur un événement visible : coupe du teaser, montée vers la question, impact, cloche, transition de séquence, sondage, question finale.
+- Musique de fond choisie selon le thème dans `public/sons/kit/` (Mixkit, licence gratuite, usage commercial).
+
+## Voix
+- **Si un mot risque d'être mal prononcé** (noms anglais, marques, sigles), la vidéo est **sans voix** : texte, musique et sons d'ambiance seulement.
+- Si le sujet pose trop de problèmes, on ne le fait pas.
+- La voix de l'utilisateur (clone local) est **accélérée ×1,25** (`atempo=1.25` dans tools/piper_voice.py).
+- La voix de référence n'est jamais envoyée à un service extérieur.
+
+## Faits et publication
+- Aucun fait inventé. Un fait qui n'a qu'une seule source est attribué à cette source. Aucune spéculation sur une arrestation, une condamnation ou une maladie.
+- Les sources vont dans le **premier commentaire**, jamais à l'écran.
+- La description compte 5 hashtags et inclut « playlist dispo en bio » et @rythmikhits.
+- Googjet porte la mention « Publicité · liens affiliés » (« Contenu de marque » sur TikTok).
+- **Rien n'est publié automatiquement** : l'utilisateur valide chaque post.

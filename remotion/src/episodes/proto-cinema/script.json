@@ -1,0 +1,6 @@
+[
+ {"id": "hook", "sec": 4, "text": "Un concert payé 500 euros… combien il en reste vraiment à l'artiste ?"},
+ {"id": "scene", "sec": 3, "text": "Nayo entre sur scène. La salle est pleine."},
+ {"id": "split", "sec": 4, "text": "Mais Momo, son manager, prend sa part : 15 %. Soit 75 euros."},
+ {"id": "reste", "sec": 3, "text": "Il reste 425 euros… et Nayo n'a encore rien payé."}
+]

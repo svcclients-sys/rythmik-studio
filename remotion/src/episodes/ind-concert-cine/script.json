@@ -1,0 +1,14 @@
+[
+ {"id":"hook","sec":5,"text":"Tu achètes une place de concert à 100 euros. Mais combien ton artiste préféré gagne-t-il réellement ?"},
+ {"id":"situation","sec":5,"text":"Prenons un artiste qui remplit une salle de 10 000 personnes, avec des billets à 100 euros."},
+ {"id":"brut","sec":4,"text":"Ça représente un million d'euros de recettes brutes."},
+ {"id":"depenses","sec":7,"text":"Mais il faut payer la salle, la sécurité, les techniciens, les musiciens, les éclairages, les écrans, le transport et la communication."},
+ {"id":"taxes","sec":4,"text":"Il faut également prendre en compte les taxes, et les frais liés à la billetterie."},
+ {"id":"calcul","sec":4,"text":"Imaginons que l'ensemble des dépenses représente 700 000 euros."},
+ {"id":"reste","sec":5,"text":"Il ne reste que 300 000 euros, à répartir selon les accords entre les différents partenaires du spectacle."},
+ {"id":"cachet","sec":4,"text":"Et ces 300 000 euros ne correspondent pas forcément au cachet de l'artiste."},
+ {"id":"retournement","sec":4,"text":"Une salle complète ne garantit donc pas un concert rentable."},
+ {"id":"conclusion","sec":5,"text":"Dans l'industrie musicale, remplir une salle et gagner de l'argent sont deux choses différentes."},
+ {"id":"signature","sec":4,"text":"Rythmik Hits te dévoile les coulisses de l'industrie musicale."},
+ {"id":"outro","sec":4,"text":"Abonne-toi pour découvrir la suite, et retrouve la playlist en bio !"}
+]

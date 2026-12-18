@@ -1,0 +1,13 @@
+[
+ {"id": "hook", "sec": 4, "text": "Un million d'écoutes sur Spotify. Tu crois que l'artiste est devenu riche ? Pas forcément."},
+ {"id": "situation", "sec": 4, "text": "Prenons un artiste qui vient de dépasser le million d'écoutes avec son nouveau single."},
+ {"id": "argent", "sec": 5, "text": "L'argent généré peut représenter quelques milliers d'euros. Mais attention, tout cet argent ne lui appartient pas."},
+ {"id": "explication", "sec": 6, "text": "Spotify rémunère les détenteurs des droits selon plusieurs critères, notamment les revenus générés et la part des écoutes."},
+ {"id": "contrats", "sec": 6, "text": "Ensuite, selon les contrats, le distributeur, le label, les auteurs et les compositeurs peuvent recevoir chacun une partie des revenus."},
+ {"id": "calcul", "sec": 9, "text": "Imaginons que l'enregistrement génère 3 000 euros, et que l'artiste touche 15 % de cette somme. Il ne reçoit alors que 450 euros, avant les éventuelles autres déductions prévues dans son contrat."},
+ {"id": "avance", "sec": 6, "text": "Et s'il a reçu une avance que son label doit encore récupérer, il pourrait ne rien toucher immédiatement."},
+ {"id": "retournement", "sec": 5, "text": "Un artiste indépendant qui possède ses enregistrements peut, dans certaines situations, gagner davantage avec moins d'écoutes."},
+ {"id": "conclusion", "sec": 6, "text": "Finalement, dans la musique, ce n'est pas seulement le nombre de streams qui compte. C'est aussi ce que tu possèdes, et ce que tu as signé."},
+ {"id": "signature", "sec": 4, "text": "Rythmik Hits te dévoile ce que l'industrie musicale ne t'explique pas."},
+ {"id": "outro", "sec": 4, "text": "Abonne-toi pour découvrir la suite, et retrouve la playlist en bio !"}
+]

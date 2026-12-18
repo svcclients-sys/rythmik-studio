@@ -1,0 +1,35 @@
+# Mémoire du projet — Rythmik Hits & Googjet
+
+Je relis ce fichier au début de chaque session, en même temps que REGLES_PRODUCTION.md.
+Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers de voix.
+
+## Déjà fait (à ne pas refaire)
+- Vidéos 1 à 5 sur les droits musicaux (1 M d'écoutes à zéro €, avance de 500 000 €, salle pleine, tube qui rapporte 30 ans, vendre son catalogue). Programme de 2 vidéos par jour.
+- Rome 30 s : **thème rejeté, ne jamais refaire ce genre.**
+- 18/12/2026 : moteur Pro (src/pro/Pro.tsx), avec démo « Lil Nas X : des baskets au sang humain ? » → out/pro-montero_leger.mp4 (47 s, sans voix). En attente de l'avis de l'utilisateur.
+- Outil de veille des tendances : tools/veille/veille.py (YouTube cette semaine et Google Trends FR).
+- Serveur Postiz (publication gratuite) : out/serveur/install_postiz.sh et GUIDE_SERVEUR.md. Pas encore installé : on attend que l'utilisateur loue le serveur.
+
+## Erreurs passées → leçons
+- Accroches faibles et phrases pas fluides → question choc dès la 1re seconde, une idée par plan.
+- Sons aléatoires (whoosh, pop, tic sur chaque plan) → l'utilisateur les a trouvés « bizarres ». Un son seulement sur un événement visible.
+- Mauvaise prononciation (« .com », « Colisée » entendu « colis est », noms anglais) → sans voix si c'est risqué ; vérifier chaque phrase avec Whisper.
+- La voix de l'utilisateur était trop lente → ×1,25.
+- Sujets « tourisme classique » → pas de vues.
+
+## Préférences de l'utilisateur
+- Sites toujours écrits en entier : www.googjet.com, www.rythmikhits.com (« Googjet », pas « Google jet »).
+- Ordre de la vidéo : teaser rapide de toutes les séquences → question choc → cloche → explications → question pour les commentaires.
+- Rendu 3D, montage professionnel, musique d'ambiance.
+- Préfère les outils GitHub gratuits aux abonnements. Valide chaque publication lui-même.
+- Me demande de **proposer de nouveaux outils** pour améliorer les vidéos.
+
+## Outils installés
+- Projet : HyperFrames, Remotion, icônes Fluent 3D, banque de sons Mixkit (public/sons), Impeccable, Motion Skills, GSAP skills, claude-video-vision (Whisper local, rien envoyé chez Google).
+- Claude Mem : installé le 18/12/2026, mémoire locale, synchronisation cloud et télémétrie désactivées.
+
+## À faire ensuite
+- Googjet « Retard de 3 h : jusqu'à 600 € » avec le moteur Pro.
+- Fally vs Ferré Gola (clash).
+- Rumeur Illuminati : vérifier ce que Jay-Z a dit lui-même.
+- Droits musicaux : « Ton label peut garder ta musique toute ta vie ».

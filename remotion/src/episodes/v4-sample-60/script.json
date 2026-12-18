@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "part": "hook",
+  "sec": 4,
+  "text": "Tu peux sampler deux secondes d'un son sans demander ? Spoiler : c'est risqué."
+ },
+ {
+  "id": "boucle",
+  "part": "probleme",
+  "sec": 9,
+  "text": "Tu trouves une boucle parfaite sur un vieux vinyle. Deux secondes à peine. Tu la poses dans ton instru, et tu sors ton son."
+ },
+ {
+  "id": "piege",
+  "part": "probleme",
+  "sec": 5,
+  "text": "Le problème : cette boucle ne t'appartient pas. Même très courte, elle a des propriétaires."
+ },
+ {
+  "id": "deux",
+  "part": "solution",
+  "sec": 8,
+  "text": "Un sample demande en général deux accords : celui du label, pour l'enregistrement, et celui des auteurs ou de leur éditeur, pour la musique."
+ },
+ {
+  "id": "cjue",
+  "part": "solution",
+  "sec": 7,
+  "text": "En 2019, la justice européenne l'a confirmé : même pour deux secondes, il faut l'accord du producteur, sauf si le son devient méconnaissable."
+ },
+ {
+  "id": "pastiche",
+  "part": "surprise",
+  "sec": 7,
+  "text": "Mais en avril 2026, rebondissement : la même Cour a jugé qu'un sample peut passer comme pastiche, s'il dialogue avec l'œuvre d'origine."
+ },
+ {
+  "id": "kraftwerk",
+  "part": "surprise",
+  "sec": 5,
+  "text": "Une affaire née d'un morceau de Kraftwerk de 1977, il y a plus de vingt ans."
+ },
+ {
+  "id": "pub",
+  "part": "pub",
+  "sec": 9,
+  "text": "Pour trouver des idées, nos playlists rap, afro et rumba sont sur www.rythmikhits.com."
+ },
+ {
+  "id": "pub2",
+  "part": "pub",
+  "sec": 6,
+  "text": "Pour voir tes artistes en concert, vol et hôtel avec notre partenaire www.googjet.com."
+ },
+ {
+  "id": "outro",
+  "part": "cta",
+  "sec": 3,
+  "text": "Envoie cette vidéo à un beatmaker que tu connais !"
+ }
+]

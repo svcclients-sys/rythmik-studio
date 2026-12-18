@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "part": "hook",
+  "sec": 4,
+  "text": "Le Colisée gratuit ? Oui, un dimanche par mois."
+ },
+ {
+  "id": "reve",
+  "part": "probleme",
+  "sec": 7,
+  "text": "Rome, c'est le rêve : Colisée, Vatican, fontaine de Trevi. Mais entre le vol, l'hôtel et les entrées, le budget grimpe vite."
+ },
+ {
+  "id": "visites",
+  "part": "probleme",
+  "sec": 6,
+  "text": "Résultat : les visites pèsent lourd dans la note. Pourtant, certains jours, l'entrée ne coûte pas un centime."
+ },
+ {
+  "id": "domenica",
+  "part": "solution",
+  "sec": 8,
+  "text": "En Italie, le premier dimanche de chaque mois, les musées et sites archéologiques de l'État sont gratuits : c'est la Domenica al museo."
+ },
+ {
+  "id": "colisee",
+  "part": "solution",
+  "sec": 8,
+  "text": "Le Colisée et le Forum romain en font partie. Mais les places sont limitées : vérifie les conditions sur le site officiel avant de partir."
+ },
+ {
+  "id": "vatican",
+  "part": "surprise",
+  "sec": 8,
+  "text": "Et ce n'est pas tout : les Musées du Vatican, avec la chapelle Sixtine, sont gratuits le dernier dimanche du mois, de 9 h à 14 h."
+ },
+ {
+  "id": "deuxdim",
+  "part": "surprise",
+  "sec": 4,
+  "text": "Deux dimanches gratuits par mois : choisis bien tes dates."
+ },
+ {
+  "id": "pub",
+  "part": "pub",
+  "sec": 9,
+  "text": "Pour caler ton voyage sur ces dimanches : vol direction Rome, hôtel bien noté et visites, sur www.googjet.com."
+ },
+ {
+  "id": "pub2",
+  "part": "pub",
+  "sec": 4,
+  "text": "Et pour la route, les playlists de notre partenaire www.rythmikhits.com."
+ },
+ {
+  "id": "outro",
+  "part": "cta",
+  "sec": 3,
+  "text": "Enregistre cette vidéo pour ton voyage à Rome !"
+ }
+]

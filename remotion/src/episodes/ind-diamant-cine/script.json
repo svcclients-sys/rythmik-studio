@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "sec": 4,
+  "text": "Un disque de diamant, ça rapporte combien ? Première surprise : le trophée, lui, ne rapporte rien."
+ },
+ {
+  "id": "seuil",
+  "sec": 5,
+  "text": "En France, un album devient diamant à 500 000 ventes. C'est dix fois un disque d'or."
+ },
+ {
+  "id": "streaming",
+  "sec": 7,
+  "text": "Aujourd'hui, ces ventes, ce sont surtout des écoutes : 1 500 streams comptent pour une vente. Soit 750 millions d'écoutes."
+ },
+ {
+  "id": "label",
+  "sec": 7,
+  "text": "Prenons un artiste imaginaire, Nova, signé dans un label. Ses écoutes rapportent, en estimation, deux à trois millions d'euros. Mais cet argent va d'abord au label, qui possède les enregistrements."
+ },
+ {
+  "id": "artiste",
+  "sec": 6,
+  "text": "Nova, lui, touche le pourcentage prévu dans son contrat. Avec un contrat d'artiste classique, c'est souvent bien moins de la moitié."
+ },
+ {
+  "id": "inde",
+  "sec": 6,
+  "text": "En indépendant, sa part peut dépasser 70 %. Mais c'est lui qui paie tout : studio, clips et promo."
+ },
+ {
+  "id": "sacem",
+  "sec": 7,
+  "text": "Il y a aussi les droits d'auteur, versés par la Sacem aux auteurs, compositeurs et éditeurs. Plusieurs centaines de milliers d'euros à se partager."
+ },
+ {
+  "id": "temps",
+  "sec": 5,
+  "text": "Et rien n'arrive d'un coup : l'argent tombe au fil des mois, écoute après écoute."
+ },
+ {
+  "id": "pnl",
+  "sec": 7,
+  "text": "Exemple réel : l'album Dans la légende, de PNL, sorti en 2016, est certifié triple diamant. Plus d'un million et demi d'équivalents ventes."
+ },
+ {
+  "id": "bilan",
+  "sec": 4,
+  "text": "Bref, un disque de diamant, ce n'est pas un chèque. C'est une rente."
+ },
+ {
+  "id": "cta",
+  "sec": 4,
+  "text": "Et toi, quel album mérite le diamant ? Dis-le en commentaire !"
+ },
+ {
+  "id": "outro",
+  "sec": 4,
+  "text": "La playlist est dispo en bio, et abonne-toi à la chaîne YouTube Rythmik Hits !"
+ }
+]

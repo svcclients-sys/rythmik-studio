@@ -1,0 +1,12 @@
+[
+ {"id":"hook","sec":4,"text":"Un million d'écoutes sur Spotify. Tu crois que l'artiste est devenu riche ? Pas forcément."},
+ {"id":"situation","sec":7,"text":"Prenons un rappeur qui vient d'atteindre un million d'écoutes avec son nouveau single. Imaginons que son enregistrement génère 3 000 euros."},
+ {"id":"explication","sec":7,"text":"Cet argent ne tombe pas directement dans son compte bancaire. Il passe par les détenteurs des droits, le label ou le distributeur, selon son contrat."},
+ {"id":"quinze","sec":5,"text":"Si son contrat prévoit une rémunération de 15 %, notre rappeur ne touche que 450 euros."},
+ {"id":"avance","sec":7,"text":"Mais ce n'est pas terminé. Si son label lui a versé une avance récupérable de 20 000 euros, ces 450 euros peuvent servir à rembourser cette avance."},
+ {"id":"resultat","sec":5,"text":"Résultat : un million d'écoutes, et potentiellement zéro euro supplémentaire sur son compte."},
+ {"id":"retournement","sec":5,"text":"Un artiste indépendant qui possède ses enregistrements peut donc gagner davantage avec beaucoup moins d'écoutes."},
+ {"id":"conclusion","sec":5,"text":"Dans la musique, le succès ne se mesure pas seulement en streams, mais aussi en droits de propriété."},
+ {"id":"signature","sec":4,"text":"Rythmik Hits te dévoile les coulisses de l'industrie musicale."},
+ {"id":"outro","sec":4,"text":"Abonne-toi pour découvrir la suite, et retrouve la playlist en bio !"}
+]

@@ -1,0 +1,17 @@
+[
+ {"id": "hook", "sec": 4, "text": "Qui travaille autour d'un rappeur ? Toute une équipe. Et chacun est payé d'une façon différente."},
+ {"id": "intro", "sec": 5, "text": "Prenons Nova, un rappeur imaginaire. Son manager, Momo, gère sa carrière et monte l'équipe autour de lui."},
+ {"id": "facons", "sec": 4, "text": "Et dans cette équipe, il y a deux façons d'être payé : pour son travail, ou au pourcentage."},
+ {"id": "beat", "sec": 6, "text": "Le beatmaker vend ses prods : quelques dizaines d'euros en location, parfois plusieurs milliers en exclusivité."},
+ {"id": "inge", "sec": 4, "text": "L'ingé son enregistre et mixe la voix. Il est payé au titre, ou à la journée."},
+ {"id": "presse", "sec": 4, "text": "L'attaché de presse fait parler de lui dans les médias, souvent contre un forfait."},
+ {"id": "fixe", "sec": 4, "text": "Ces trois-là sont payés pour leur travail, que le son marche ou pas."},
+ {"id": "label", "sec": 6, "text": "Le label, lui, paie l'enregistrement et la promo, et garde l'essentiel des revenus. Nova touche le pourcentage négocié dans son contrat."},
+ {"id": "calcul", "sec": 6, "text": "Exemple avec 10 % : un million d'écoutes rapporte quelques milliers d'euros au label. Pour Nova, quelques centaines."},
+ {"id": "avance", "sec": 8, "text": "Et l'avance que le label lui a versée se rembourse d'abord sur sa part. Tant qu'elle n'est pas couverte, Nova ne touche rien de plus. Mais si ça ne marche pas, il ne la rembourse pas de sa poche."},
+ {"id": "booker", "sec": 5, "text": "Le booker vend ses concerts aux salles. Il prend souvent autour de 10 %, rarement plus de 15."},
+ {"id": "manager", "sec": 6, "text": "Et Momo, le manager, prend 10 à 15 % de ce que gagne Nova. Ces trois-là ne gagnent que si Nova gagne."},
+ {"id": "bilan", "sec": 4, "text": "Bref : autour d'un rappeur, tout le monde est payé. Et lui, avec ce qui reste."},
+ {"id": "cta", "sec": 4, "text": "Et toi, dans quel rôle tu voudrais bosser ? Dis-le en commentaire !"},
+ {"id": "outro", "sec": 4, "text": "La playlist est dispo en bio, et abonne-toi à la chaîne YouTube Rythmik Hits !"}
+]

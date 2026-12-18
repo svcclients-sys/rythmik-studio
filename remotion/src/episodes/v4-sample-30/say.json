@@ -1,0 +1,58 @@
+[
+ [
+  "binôme",
+  "bi-nôme"
+ ],
+ [
+  "googjet\\.com",
+  "Goug-djette, point com"
+ ],
+ [
+  "rythmikhits\\.com",
+  "Rythmik Its, point com"
+ ],
+ [
+  "\\b([Ee])n 2019\\b",
+  "\\1n deux mille dix-neuf"
+ ],
+ [
+  "avril 2026",
+  "avril deux mille vingt-six"
+ ],
+ [
+  "de 1977",
+  "de dix-neuf cent soixante-dix-sept"
+ ],
+ [
+  "\\bbeatmaker\\b",
+  "bitte-méqueur"
+ ],
+ [
+  "Kraftwerk",
+  "Kraf-vèrk"
+ ],
+ [
+  "\\bplaylists\\b",
+  "plèï-listes"
+ ],
+ [
+  "\\brumba\\b",
+  "roumba"
+ ],
+ [
+  "\\bsampler\\b",
+  "sampeulé"
+ ],
+ [
+  "\\bsample\\b",
+  "sampeul"
+ ],
+ [
+  "Spoiler",
+  "Spoïleur"
+ ],
+ [
+  "\\bsamplé\\b",
+  "sampeulé"
+ ]
+]

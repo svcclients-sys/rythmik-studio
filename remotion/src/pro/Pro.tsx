@@ -1,0 +1,297 @@
+import React from "react";
+import { AbsoluteFill, Html5Audio, Img, Sequence, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
+import { EndCard, FONT, FPS } from "../studio/engine";
+
+// Moteur « Pro » (décembre 2026) : rendu 3D (perspective, profondeur, reflets, particules, sol en perspective),
+// icônes 3D Microsoft Fluent (MIT), textes en relief, sound design professionnel (banque Mixkit, licence gratuite).
+// Structure imposée :
+//   1. TEASER : défilé très rapide de toutes les séquences de la vidéo (un flash par séquence)
+//   2. QUESTION CHOC + CLOCHE (« active la cloche »)
+//   3. SÉQUENCES (une idée par séquence, transitions en traversée de profondeur), dont une question d'interaction
+//   4. QUESTION FINALE pour les commentaires, puis carte de fin de la marque
+// Mode sans voix par défaut : le texte porte le récit, la musique et les sons portent l'ambiance.
+// Aucun son « décoratif » : chaque son correspond à un événement visible (coupe, impact, cloche, sondage).
+
+export type Sfx = "teaser_cut" | "whoosh_doux" | "whoosh_cine" | "riser" | "riser_long" | "impact" | "impact_grave" | "cloche" | "glitch" | "battement" | "flash_photo" | "frappe" | "notif" | "magie" | "tambour" | "foule";
+
+export type ProBeat = {
+  id: string;
+  kicker?: string; // petit repère au-dessus du texte (date, lieu…)
+  text: string; // texte principal ; les mots entre *étoiles* sont en couleur
+  icons: string[]; // noms Fluent sans « _3d.png » ; le premier est l'icône principale
+  dur?: number; // secondes (sinon calculé selon la longueur du texte)
+  hit?: boolean; // impact + secousse au début
+  sfx?: Sfx; // son à l'entrée (sinon transition douce)
+  poll?: [string, string]; // question d'interaction à deux choix
+  teaser?: string; // 1 à 2 mots pour le flash du teaser
+};
+
+export type ProCfg = {
+  brand: "rythmikhits" | "googjet";
+  palette: { bg: string; bg2: string; accent: string; glow: string; deep: string };
+  music: string; // fichier dans public/sons/kit
+  musicVol?: number;
+  hook: { top: string; accent: string; icon: string };
+  beats: ProBeat[];
+  ending: { question: string; sub: string; icons: string[] };
+  cta: { label: string; site: string };
+};
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const ico = (n: string) => staticFile(`icons3d/${n}_3d.png`);
+const snd = (n: string) => staticFile(`sons/kit/${n}`);
+const TEASE = 7; // images par flash du teaser
+const HOOK = 96; // question choc + cloche
+const BELL_AT = 40; // cloche, en images après le début de la question
+const ENDQ = 105; // question finale
+const ENDCARD = 105; // carte de fin
+
+const words = (t: string) => t.replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
+const beatFrames = (b: ProBeat) => Math.round(FPS * (b.dur ?? (b.poll ? 3.6 : Math.min(5, Math.max(2.4, words(b.text) * 0.36 + 1.1)))));
+
+// ---------- décor 3D commun ----------
+const Backdrop: React.FC<{ p: ProCfg["palette"] }> = ({ p }) => {
+  const f = useCurrentFrame();
+  const parts = Array.from({ length: 46 }, (_, i) => {
+    const z = random(`z${i}`);
+    const x = random(`x${i}`) * 1080;
+    const speed = 0.4 + z * 1.6;
+    const y = 1920 - ((random(`y${i}`) * 1920 + f * speed * 2) % 2100);
+    const s = 2 + z * 7;
+    return <div key={i} style={{ position: "absolute", left: x + Math.sin(f / 40 + i) * 20, top: y, width: s, height: s, borderRadius: "50%", background: p.glow, opacity: 0.12 + z * 0.4, filter: `blur(${(1 - z) * 2}px)` }} />;
+  });
+  const a = f / 90;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 35%, ${p.bg2} 0%, ${p.bg} 70%)`, overflow: "hidden" }}>
+      {/* faisceaux de lumière qui tournent lentement */}
+      <div style={{ position: "absolute", left: 540 + Math.cos(a) * 260 - 450, top: 520 + Math.sin(a) * 180 - 450, width: 900, height: 900, borderRadius: "50%", background: p.glow, opacity: 0.16, filter: "blur(140px)" }} />
+      <div style={{ position: "absolute", left: 540 - Math.cos(a * 1.3) * 300 - 350, top: 1250 + Math.sin(a * 1.3) * 160 - 350, width: 700, height: 700, borderRadius: "50%", background: p.accent, opacity: 0.12, filter: "blur(150px)" }} />
+      {/* sol en perspective qui défile vers la caméra */}
+      <div style={{ position: "absolute", left: -1000, right: -1000, top: 1150, height: 1400, transform: "perspective(900px) rotateX(74deg)", transformOrigin: "50% 0%", backgroundImage: `linear-gradient(${p.glow}55 2px, transparent 2px), linear-gradient(90deg, ${p.glow}55 2px, transparent 2px)`, backgroundSize: "120px 120px", backgroundPosition: `0 ${(f * 4) % 120}px`, maskImage: "linear-gradient(180deg, transparent 0%, black 30%, black 60%, transparent 100%)", WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 30%, black 60%, transparent 100%)", opacity: 0.5 }} />
+      {parts}
+    </AbsoluteFill>
+  );
+};
+
+const Finish: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("fx/grain.png")})`, backgroundPosition: `${random(`g${f}`) * 512}px ${random(`h${f}`) * 512}px`, opacity: 0.5, mixBlendMode: "overlay", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 260px rgba(0,0,0,0.75)", pointerEvents: "none" }} />
+    </>
+  );
+};
+
+// texte en relief : extrusion par couches d'ombre + mots *en couleur* + entrée mot par mot en bascule 3D
+const Text3D: React.FC<{ text: string; t: number; size: number; accent: string; deep: string; stagger?: number }> = ({ text, t, size, accent, deep, stagger = 3 }) => {
+  const parts: { w: string; on: boolean }[] = [];
+  let on = false;
+  for (const raw of text.split(/\s+/)) {
+    const starts = raw.startsWith("*");
+    const ends = raw.endsWith("*") && raw.length > 1;
+    if (starts) on = true;
+    parts.push({ w: raw.replace(/\*/g, ""), on });
+    if (ends) on = false;
+  }
+  const ext = (c: string) => Array.from({ length: 9 }, (_, i) => `${i * 0.7}px ${i + 1}px 0 ${c}`).join(", ");
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `0 ${size * 0.28}px`, perspective: 900 }}>
+      {parts.map((p, i) => {
+        const k = spring({ frame: t - i * stagger, fps: FPS, config: { damping: 13, mass: 0.6 } });
+        return (
+          <span key={i} style={{ display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: -1, textTransform: "uppercase", color: p.on ? accent : "#FFFFFF", textShadow: `${ext(p.on ? deep : "rgba(0,0,0,0.55)")}, 0 0 40px ${p.on ? accent + "88" : "rgba(0,0,0,0.5)"}`, transform: `rotateX(${(1 - k) * 85}deg) translateY(${(1 - k) * 40}px)`, transformOrigin: "50% 100%", opacity: Math.min(1, k * 1.5) }}>
+            {p.w}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// icône 3D posée dans l'espace, avec halo, flottement et reflet au sol
+const Icon3D: React.FC<{ name: string; size: number; x: number; y: number; z: number; t: number; delay: number; glow: string; spin?: boolean }> = ({ name, size, x, y, z, t, delay, glow, spin }) => {
+  const k = spring({ frame: t - delay, fps: FPS, config: { damping: 12, mass: 0.8 } });
+  const bob = Math.sin((t + delay * 7) / 14) * 14;
+  const rot = spin ? Math.sin(t / 18) * 18 : Math.sin((t + delay * 5) / 30) * 8;
+  return (
+    <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, transform: `translateZ(${z - (1 - k) * 700}px) rotateY(${rot}deg) scale(${0.5 + 0.5 * k})`, opacity: Math.min(1, k * 1.4), transformStyle: "preserve-3d" }}>
+      <div style={{ position: "absolute", inset: -size * 0.15, borderRadius: "50%", background: glow, opacity: 0.35, filter: `blur(${size * 0.18}px)` }} />
+      <Img src={ico(name)} style={{ position: "absolute", inset: 0, width: size, height: size, transform: `translateY(${bob}px)`, filter: "drop-shadow(0 24px 30px rgba(0,0,0,0.55))" }} />
+      <Img src={ico(name)} style={{ position: "absolute", left: 0, top: size * 0.98, width: size, height: size, transform: `scaleY(-1) translateY(${bob}px)`, opacity: 0.18, maskImage: "linear-gradient(0deg, transparent 55%, black 100%)", WebkitMaskImage: "linear-gradient(0deg, transparent 55%, black 100%)", filter: "blur(2px)" }} />
+    </div>
+  );
+};
+
+const ICON_SLOTS = [
+  { x: 540, y: 640, z: 0, s: 470 },
+  { x: 200, y: 520, z: -260, s: 250 },
+  { x: 880, y: 560, z: -220, s: 260 },
+  { x: 250, y: 900, z: -120, s: 200 },
+  { x: 850, y: 920, z: -140, s: 200 },
+];
+
+// ---------- séquence ----------
+const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = ({ b, t, len, cfg }) => {
+  const p = cfg.palette;
+  const out = interpolate(t, [len - 9, len], [0, 1], clamp); // traversée vers la caméra en sortie
+  const shake = b.hit ? Math.exp(-t / 5) * 18 : 0;
+  const sx = shake * Math.sin(t * 2.3);
+  const sy = shake * Math.cos(t * 2.9);
+  const camY = Math.sin(t / 50) * 6;
+  const camX = 4 + Math.cos(t / 60) * 3;
+  return (
+    <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) scale(${1 + out * 0.35})`, opacity: 1 - out, filter: out > 0 ? `blur(${out * 14}px)` : undefined }}>
+      <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: "50% 40%" }}>
+        <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `rotateX(${camX}deg) rotateY(${camY}deg)` }}>
+          {b.icons.slice(0, ICON_SLOTS.length).map((n, i) => {
+            const s = ICON_SLOTS[b.icons.length === 1 ? 0 : i];
+            return <Icon3D key={n + i} name={n} size={s.s} x={s.x} y={s.y} z={s.z} t={t} delay={2 + i * 4} glow={i === 0 ? p.accent : p.glow} spin={i === 0} />;
+          })}
+        </AbsoluteFill>
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 1140, textAlign: "center" }}>
+        {b.kicker && (
+          <div style={{ display: "inline-block", marginBottom: 22, fontFamily: FONT, fontWeight: 900, fontSize: 38, letterSpacing: 4, color: "#111", background: p.accent, padding: "8px 26px", borderRadius: 10, transform: `scale(${spring({ frame: t, fps: FPS, config: { damping: 14 } })})`, boxShadow: `0 0 30px ${p.accent}88` }}>{b.kicker}</div>
+        )}
+        <Text3D text={b.text} t={t - 4} size={words(b.text) > 9 ? 66 : 80} accent={p.accent} deep={p.deep} />
+        {b.poll && (
+          <div style={{ display: "flex", gap: 30, justifyContent: "center", marginTop: 46 }}>
+            {b.poll.map((c, i) => {
+              const k = spring({ frame: t - 14 - i * 6, fps: FPS, config: { damping: 11 } });
+              const pulse = 1 + 0.05 * Math.max(0, Math.sin((t - i * 10) / 5));
+              return (
+                <div key={i} style={{ transform: `scale(${k * pulse}) rotateX(${(1 - k) * 60}deg)`, fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "white", background: i === 0 ? p.accent + "dd" : "rgba(255,255,255,0.14)", border: `4px solid ${i === 0 ? p.accent : "rgba(255,255,255,0.6)"}`, borderRadius: 26, padding: "20px 30px", boxShadow: `0 12px 0 rgba(0,0,0,0.45), 0 0 34px ${i === 0 ? p.accent + "88" : "rgba(255,255,255,0.15)"}` }}>
+                  <span style={{ fontSize: 60, marginRight: 14 }}>{i + 1}</span>{c}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      {/* flash lumineux à l'entrée */}
+      <AbsoluteFill style={{ background: "white", opacity: Math.max(0, (b.hit ? 0.55 : 0.18) - t * 0.08) }} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- teaser : un flash par séquence ----------
+const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
+  const i = Math.min(cfg.beats.length - 1, Math.floor(t / TEASE));
+  const b = cfg.beats[i];
+  const k = t - i * TEASE;
+  const tilt = (random(`tilt${i}`) - 0.5) * 24;
+  const zoom = 1.25 - k * 0.04;
+  const split = Math.max(0, 10 - k * 3);
+  const word = b.teaser ?? b.text.replace(/\*/g, "").split(/\s+/).slice(0, 2).join(" ");
+  return (
+    <AbsoluteFill style={{ transform: `scale(${zoom}) rotate(${tilt * 0.3}deg)` }}>
+      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 190, top: 420, width: 700, height: 700, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      <div style={{ position: "absolute", left: 40, right: 40, top: 1180, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 120, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
+      <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.6 - k * 0.25) }} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------- question choc + cloche ----------
+const Hook: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
+  const p = cfg.palette;
+  const slam = spring({ frame: t, fps: FPS, config: { damping: 9, mass: 0.7 } });
+  const slam2 = spring({ frame: t - 8, fps: FPS, config: { damping: 9, mass: 0.7 } });
+  const shake = Math.exp(-t / 6) * 22;
+  const bt = t - BELL_AT;
+  const bell = spring({ frame: bt, fps: FPS, config: { damping: 10, mass: 0.5 } });
+  const swing = bt > 0 ? 26 * Math.sin(bt / 2.2) * Math.exp(-bt / 16) : 0;
+  const out = interpolate(t, [HOOK - 8, HOOK], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
+      <AbsoluteFill style={{ perspective: 1400 }}>
+        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 300, top: 300, width: 480, height: 480, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 40, right: 40, top: 860, textAlign: "center" }}>
+        <div style={{ transform: `scale(${2.2 - 1.2 * slam})`, opacity: Math.min(1, slam * 2) }}>
+          <Text3D text={cfg.hook.top} t={99} size={78} accent={p.accent} deep={p.deep} />
+        </div>
+        <div style={{ marginTop: 10, transform: `scale(${2.4 - 1.4 * slam2})`, opacity: Math.min(1, slam2 * 2) }}>
+          <Text3D text={`*${cfg.hook.accent}*`} t={99} size={104} accent={p.accent} deep={p.deep} />
+        </div>
+      </div>
+      {bt > -2 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1420, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${bell})` }}>
+          <Img src={ico("bell")} style={{ width: 200, height: 200, transform: `rotate(${swing}deg)`, transformOrigin: "50% 8%", filter: `drop-shadow(0 0 40px ${p.accent})` }} />
+          <div style={{ marginTop: 6, fontFamily: FONT, fontWeight: 900, fontSize: 36, color: "#111", background: "#FFD23F", padding: "6px 22px", borderRadius: 10, letterSpacing: 2 }}>🔔 ACTIVE LA CLOCHE</div>
+        </div>
+      )}
+      <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.7 - t * 0.12) }} />
+    </AbsoluteFill>
+  );
+};
+
+const Ending: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
+  const p = cfg.palette;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ perspective: 1400 }}>
+        {cfg.ending.icons.slice(0, 2).map((n, i) => (
+          <Icon3D key={n} name={n} size={330} x={i === 0 ? 300 : 780} y={650} z={0} t={t} delay={i * 5} glow={i === 0 ? p.accent : p.glow} spin />
+        ))}
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 1050, textAlign: "center" }}>
+        <Text3D text={cfg.ending.question} t={t - 4} size={74} accent={p.accent} deep={p.deep} />
+        <div style={{ marginTop: 34, display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#111", background: "white", padding: "12px 30px", borderRadius: 40, transform: `scale(${spring({ frame: t - 18, fps: FPS, config: { damping: 12 } }) * (1 + 0.04 * Math.sin(t / 4))})` }}>{cfg.ending.sub}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export function makePro(cfg: ProCfg) {
+  const teaserLen = cfg.beats.length * TEASE + 4;
+  let at = teaserLen + HOOK;
+  const placed = cfg.beats.map((b) => {
+    const len = beatFrames(b);
+    const r = { b, from: at, len };
+    at += len;
+    return r;
+  });
+  const endQ = at;
+  const endCard = endQ + ENDQ;
+  const FRAMES = endCard + ENDCARD;
+
+  // sons : uniquement sur des événements visibles
+  const cues: { at: number; s: Sfx; v?: number }[] = [{ at: 0, s: "riser", v: 0.9 }];
+  cfg.beats.forEach((_, i) => cues.push({ at: i * TEASE, s: "teaser_cut", v: 0.55 }));
+  cues.push({ at: teaserLen, s: "impact", v: 1 }, { at: teaserLen + BELL_AT, s: "cloche", v: 0.9 });
+  placed.forEach(({ b, from }) => {
+    cues.push({ at: from, s: b.hit ? "impact_grave" : b.sfx ?? "whoosh_doux", v: b.hit ? 0.9 : 0.6 });
+    if (b.poll) cues.push({ at: from + 14, s: "notif", v: 0.7 });
+  });
+  cues.push({ at: endQ, s: "whoosh_cine", v: 0.7 }, { at: endQ + 18, s: "magie", v: 0.6 }, { at: endCard, s: "impact_grave", v: 0.6 });
+
+  const musicVol = cfg.musicVol ?? 0.55;
+  const Component: React.FC = () => {
+    const f = useCurrentFrame();
+    const cur = placed.find((x) => f >= x.from && f < x.from + x.len);
+    return (
+      <AbsoluteFill style={{ background: cfg.palette.bg }}>
+        <Backdrop p={cfg.palette} />
+        {f < teaserLen && <Teaser cfg={cfg} t={f} />}
+        {f >= teaserLen && f < teaserLen + HOOK && <Hook cfg={cfg} t={f - teaserLen} />}
+        {cur && <BeatView b={cur.b} t={f - cur.from} len={cur.len} cfg={cfg} />}
+        {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
+        {/* logo discret */}
+        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 40, top: 150, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
+        <Finish />
+        <AbsoluteFill style={{ zIndex: 10 }}>
+          <EndCard total={FRAMES} from={endCard} sources="" brand={cfg.brand} headline={cfg.cta.label} site={cfg.cta.site} />
+        </AbsoluteFill>
+        <Html5Audio src={snd(cfg.music)} loop volume={(fr: number) => musicVol * interpolate(fr, [0, 20, teaserLen, teaserLen + 6, teaserLen + 50, FRAMES - 40, FRAMES], [0.3, 0.6, 0.6, 0.25, 1, 1, 0], clamp)} />
+        {cues.map((c, i) => (
+          <Sequence key={i} from={Math.max(0, c.at)} durationInFrames={200} layout="none">
+            <Html5Audio src={snd(`${c.s}.wav`)} volume={c.v ?? 0.7} />
+          </Sequence>
+        ))}
+      </AbsoluteFill>
+    );
+  };
+  return { Component, FRAMES };
+}

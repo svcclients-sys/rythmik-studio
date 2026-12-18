@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "claude-video-vision": {
+      "command": "node",
+      "args": [
+        "/home/user/video-studio/vendor/claude-video-vision/mcp-server/dist/index.js"
+      ]
+    }
+  }
+}
