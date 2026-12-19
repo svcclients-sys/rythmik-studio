@@ -36,6 +36,10 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - 18/12 (suite) : effects (56 effets, plutôt pour des vidéos face caméra), bang-motion (titres animés), explainer-styles-3d (133 styles de chaînes virales, dans vendor/doorlessai_explainer-video), faceless-* (shorts sans visage ; ses parties payantes ElevenLabs et fal ne sont pas utilisées), catalogue awesome-claude-video-skills (710 outils).
 - Images réelles libres : vidéos Mixkit (mixkit.co/free-stock-video). Pexels et Pixabay sont bloqués depuis le conteneur.
 
+## Équipe IA (installée le 19/12/2026)
+- 5 agents dans .claude/agents/ : directeur-general, contenu-design, communication-pub, prospection, juridique-compta. Mode de fonctionnement : equipe/PROTOCOLE.md.
+- Ils proposent, le propriétaire valide (equipe/DECISIONS.md). Rapports dans equipe/rapports/, branche equipe-ia.
+
 ## Sauvegarde
 - Dépôt privé GitHub svcclients-sys/rythmik-studio, créé le 18/12/2026. Contenu : projet, mémoire Claude Mem (memoire/claude-mem.db), règles.
 - Nouvelle session : `bash outils/installer.sh`. Fin de travail : `bash outils/sauver_memoire.sh`.
