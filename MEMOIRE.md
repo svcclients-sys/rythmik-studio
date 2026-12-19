@@ -36,6 +36,10 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - 18/12 (suite) : effects (56 effets, plutôt pour des vidéos face caméra), bang-motion (titres animés), explainer-styles-3d (133 styles de chaînes virales, dans vendor/doorlessai_explainer-video), faceless-* (shorts sans visage ; ses parties payantes ElevenLabs et fal ne sont pas utilisées), catalogue awesome-claude-video-skills (710 outils).
 - Images réelles libres : vidéos Mixkit (mixkit.co/free-stock-video). Pexels et Pixabay sont bloqués depuis le conteneur.
 
+## Connexions (19/12/2026)
+- **Upload-Post** (forfait Basic) : profil « default » = Rythmik Hits (Instagram rythmikhits, YouTube @rythmikhits, Facebook ; **TikTok Rythmik Hits PAS connecté**). Profil « @Rythmik » = Googjet (TikTok googjet, YouTube @googjet, Instagram googjet_01, Facebook Googjet, X Googjet). Rien n'est publié sans la validation de l'utilisateur.
+- **ElevenLabs** (forfait Creator, 131 000 caractères par mois, 30 voix) : aucune voix clonée pour l'instant. Le clonage se fait sur la page ElevenLabs par l'utilisateur (aucun outil ne peut envoyer l'audio).
+
 ## Sauvegarde
 - Dépôt privé GitHub svcclients-sys/rythmik-studio, créé le 18/12/2026. Contenu : projet, mémoire Claude Mem (memoire/claude-mem.db), règles.
 - Nouvelle session : `bash outils/installer.sh`. Fin de travail : `bash outils/sauver_memoire.sh`.
