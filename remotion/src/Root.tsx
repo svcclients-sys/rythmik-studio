@@ -33,6 +33,7 @@ import { GjRome60, GJ_ROME_60_FRAMES } from "./episodes/gj-rome-60/Episode";
 import { GjRome30, GJ_ROME_30_FRAMES } from "./episodes/gj-rome-30/Episode";
 import { RomeRef30, ROME_REF_30_FRAMES } from "./episodes/rome-ref-30/Episode";
 import { ProMontero, PRO_MONTERO_FRAMES } from "./episodes/pro-montero/Episode";
+import { ProRiches, PRO_RICHES_FRAMES } from "./episodes/pro-riches/Episode";
 import { PiloteRome30, PILOTE_ROME_30_FRAMES } from "./episodes/pilote-rome-30/Episode";
 import { PolSch, POL_SCH_FRAMES } from "./episodes/pol-sch/Episode";
 import { PolBoobaRnboi, POL_BOOBA_RNBOI_FRAMES } from "./episodes/pol-booba-rnboi/Episode";
@@ -78,6 +79,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GjRome60" component={GjRome60} durationInFrames={GJ_ROME_60_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ variant: "sable" as const }} />
       <Composition id="RomeRef30" component={RomeRef30} durationInFrames={ROME_REF_30_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="ProMontero" component={ProMontero} durationInFrames={PRO_MONTERO_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="ProRiches" component={ProRiches} durationInFrames={PRO_RICHES_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="GjRome30" component={GjRome30} durationInFrames={GJ_ROME_30_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ variant: "nuit" as const }} />
       <Composition id="PiloteRome30" component={PiloteRome30} durationInFrames={PILOTE_ROME_30_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="PolSch" component={PolSch} durationInFrames={POL_SCH_FRAMES} fps={30} width={1080} height={1920} />

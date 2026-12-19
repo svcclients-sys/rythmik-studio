@@ -50,3 +50,9 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - Fally vs Ferré Gola (clash).
 - Rumeur Illuminati : vérifier ce que Jay-Z a dit lui-même.
 - Droits musicaux : « Ton label peut garder ta musique toute ta vie ».
+
+
+## 19/12 — « Les riches ne vendent jamais leurs actions » (ProRiches)
+- Moteur Pro, sans voix, néon vert, 59,4 s. out/pro-riches_leger.mp4 + pro-riches_publication.md.
+- Ajout moteur : champ `disclaimer` (mention légale en haut à droite, après la cloche). Sondage : ne pas mettre de numéro dans les choix (le moteur numérote).
+- ElevenLabs : toujours 0 voix dans l'espace relié (19/12 midi).

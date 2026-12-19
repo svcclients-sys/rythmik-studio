@@ -35,6 +35,7 @@ export type ProCfg = {
   beats: ProBeat[];
   ending: { question: string; sub: string; icons: string[] };
   cta: { label: string; site: string };
+  disclaimer?: string; // mention légale fixe en bas (ex. « pas un conseil fiscal »)
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -280,6 +281,9 @@ export function makePro(cfg: ProCfg) {
         {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
         {/* logo discret */}
         <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 40, top: 150, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
+        {cfg.disclaimer && f >= teaserLen + HOOK && f < endCard && (
+          <div style={{ position: "absolute", left: 200, right: 60, top: 170, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
+        )}
         <Finish />
         <AbsoluteFill style={{ zIndex: 10 }}>
           <EndCard total={FRAMES} from={endCard} sources="" brand={cfg.brand} headline={cfg.cta.label} site={cfg.cta.site} />
