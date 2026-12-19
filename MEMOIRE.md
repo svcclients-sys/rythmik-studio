@@ -56,3 +56,6 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - Moteur Pro, sans voix, néon vert, 59,4 s. out/pro-riches_leger.mp4 + pro-riches_publication.md.
 - Ajout moteur : champ `disclaimer` (mention légale en haut à droite, après la cloche). Sondage : ne pas mettre de numéro dans les choix (le moteur numérote).
 - ElevenLabs : toujours 0 voix dans l'espace relié (19/12 midi).
+- VOIX ELEVENLABS ACTIVE (19/12) : voice_id oS9I1bxYosspiVgAAHde (« Homem africain », clone de l'utilisateur), modèle eleven_v4, une génération par phrase, puis atempo 1.25 + contrôle Whisper. Prononce bien les mots anglais (Buy, Borrow, step-up in basis) : meilleure que le clone local Chatterbox.
+- Moteur Pro : champ `voice` (public/<dir>/<id>.wav + durées) ; chaque séquence s'allonge selon sa phrase ; musique ×0.45 et bruitages ×0.45 sous la voix (sinon l'accroche est masquée).
+- ProRiches avec voix : out/pro-riches-voix_leger.mp4 (66,9 s).

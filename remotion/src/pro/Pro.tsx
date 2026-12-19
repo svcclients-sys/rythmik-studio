@@ -35,7 +35,9 @@ export type ProCfg = {
   beats: ProBeat[];
   ending: { question: string; sub: string; icons: string[] };
   cta: { label: string; site: string };
-  disclaimer?: string; // mention légale fixe en bas (ex. « pas un conseil fiscal »)
+  disclaimer?: string;
+  // voix off : fichiers public/<dir>/<id>.wav (id = hook, id de chaque séquence, ending, endcard) et leurs durées en secondes
+  voice?: { dir: string; durs: Record<string, number> }; // mention légale fixe en bas (ex. « pas un conseil fiscal »)
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -195,7 +197,7 @@ const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
 };
 
 // ---------- question choc + cloche ----------
-const Hook: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
+const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len = HOOK }) => {
   const p = cfg.palette;
   const slam = spring({ frame: t, fps: FPS, config: { damping: 9, mass: 0.7 } });
   const slam2 = spring({ frame: t - 8, fps: FPS, config: { damping: 9, mass: 0.7 } });
@@ -203,7 +205,7 @@ const Hook: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
   const bt = t - BELL_AT;
   const bell = spring({ frame: bt, fps: FPS, config: { damping: 10, mass: 0.5 } });
   const swing = bt > 0 ? 26 * Math.sin(bt / 2.2) * Math.exp(-bt / 16) : 0;
-  const out = interpolate(t, [HOOK - 8, HOOK], [0, 1], clamp);
+  const out = interpolate(t, [len - 8, len], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
       <AbsoluteFill style={{ perspective: 1400 }}>
@@ -247,16 +249,19 @@ const Ending: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
 
 export function makePro(cfg: ProCfg) {
   const teaserLen = cfg.beats.length * TEASE + 4;
-  let at = teaserLen + HOOK;
+  const vd = (id: string) => cfg.voice?.durs[id];
+  const fit = (id: string, base: number, pad = 0.45) => (vd(id) ? Math.max(base, Math.round(FPS * (vd(id)! + pad))) : base);
+  const hookLen = fit("hook", HOOK, 0.35);
+  let at = teaserLen + hookLen;
   const placed = cfg.beats.map((b) => {
-    const len = beatFrames(b);
+    const len = fit(b.id, beatFrames(b), 0.4);
     const r = { b, from: at, len };
     at += len;
     return r;
   });
   const endQ = at;
-  const endCard = endQ + ENDQ;
-  const FRAMES = endCard + ENDCARD;
+  const endCard = endQ + fit("ending", ENDQ);
+  const FRAMES = endCard + fit("endcard", ENDCARD, 0.8);
 
   // sons : uniquement sur des événements visibles
   const cues: { at: number; s: Sfx; v?: number }[] = [{ at: 0, s: "riser", v: 0.9 }];
@@ -268,7 +273,10 @@ export function makePro(cfg: ProCfg) {
   });
   cues.push({ at: endQ, s: "whoosh_cine", v: 0.7 }, { at: endQ + 18, s: "magie", v: 0.6 }, { at: endCard, s: "impact_grave", v: 0.6 });
 
-  const musicVol = cfg.musicVol ?? 0.55;
+  const musicVol = (cfg.musicVol ?? 0.55) * (cfg.voice ? 0.45 : 1);
+  const voiceAt: { id: string; at: number }[] = cfg.voice
+    ? [{ id: "hook", at: teaserLen + 10 }, ...placed.map((x) => ({ id: x.b.id, at: x.from + 4 })), { id: "ending", at: endQ + 6 }, { id: "endcard", at: endCard + 8 }].filter((v) => vd(v.id))
+    : [];
   const Component: React.FC = () => {
     const f = useCurrentFrame();
     const cur = placed.find((x) => f >= x.from && f < x.from + x.len);
@@ -276,12 +284,12 @@ export function makePro(cfg: ProCfg) {
       <AbsoluteFill style={{ background: cfg.palette.bg }}>
         <Backdrop p={cfg.palette} />
         {f < teaserLen && <Teaser cfg={cfg} t={f} />}
-        {f >= teaserLen && f < teaserLen + HOOK && <Hook cfg={cfg} t={f - teaserLen} />}
+        {f >= teaserLen && f < teaserLen + hookLen && <Hook cfg={cfg} t={f - teaserLen} len={hookLen} />}
         {cur && <BeatView b={cur.b} t={f - cur.from} len={cur.len} cfg={cfg} />}
         {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
         {/* logo discret */}
         <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 40, top: 150, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
-        {cfg.disclaimer && f >= teaserLen + HOOK && f < endCard && (
+        {cfg.disclaimer && f >= teaserLen + hookLen && f < endCard && (
           <div style={{ position: "absolute", left: 200, right: 60, top: 170, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
         )}
         <Finish />
@@ -289,9 +297,14 @@ export function makePro(cfg: ProCfg) {
           <EndCard total={FRAMES} from={endCard} sources="" brand={cfg.brand} headline={cfg.cta.label} site={cfg.cta.site} />
         </AbsoluteFill>
         <Html5Audio src={snd(cfg.music)} loop volume={(fr: number) => musicVol * interpolate(fr, [0, 20, teaserLen, teaserLen + 6, teaserLen + 50, FRAMES - 40, FRAMES], [0.3, 0.6, 0.6, 0.25, 1, 1, 0], clamp)} />
+        {voiceAt.map((v) => (
+          <Sequence key={v.id} from={v.at} durationInFrames={Math.ceil(FPS * (vd(v.id)! + 0.3))} layout="none">
+            <Html5Audio src={staticFile(`${cfg.voice!.dir}/${v.id}.wav`)} volume={1} />
+          </Sequence>
+        ))}
         {cues.map((c, i) => (
           <Sequence key={i} from={Math.max(0, c.at)} durationInFrames={200} layout="none">
-            <Html5Audio src={snd(`${c.s}.wav`)} volume={c.v ?? 0.7} />
+            <Html5Audio src={snd(`${c.s}.wav`)} volume={(c.v ?? 0.7) * (cfg.voice ? 0.45 : 1)} />
           </Sequence>
         ))}
       </AbsoluteFill>
