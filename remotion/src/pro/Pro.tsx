@@ -94,6 +94,12 @@ const Text3D: React.FC<{ text: string; t: number; size: number; accent: string; 
   const parts: { w: string; on: boolean }[] = [];
   let on = false;
   for (const raw of text.split(/\s+/)) {
+    // ponctuation française isolée (« ? », « ! », « : »…) : reste collée au mot d'avant, jamais seule en début de ligne
+    if (parts.length && /^\*?[?!:;»]+[,.]?\*?$/.test(raw)) {
+      parts[parts.length - 1].w += "\u00A0" + raw.replace(/\*/g, "");
+      if (raw.endsWith("*")) on = false;
+      continue;
+    }
     const starts = raw.startsWith("*");
     const ends = raw.endsWith("*") && raw.length > 1;
     if (starts) on = true;
