@@ -38,3 +38,4 @@
 - La description compte 5 hashtags et inclut « playlist dispo en bio » et @rythmikhits.
 - Googjet porte la mention « Publicité · liens affiliés » (« Contenu de marque » sur TikTok).
 - **Rien n'est publié automatiquement** : l'utilisateur valide chaque post.
+- **Mention « contenu IA » toujours cochée** (règle validée par l'utilisateur le 24/12/2026) : toute vidéo avec la voix clonée ElevenLabs ou des visuels générés par IA est publiée avec `tiktokIsAiGenerated: true` sur TikTok et `youtubeContainsSyntheticMedia: true` sur YouTube (Instagram/Facebook : `instagramIsAiGenerated: true` si des visuels sont générés par IA). Par prudence, surtout sur les sujets qui concernent une vraie personne.
