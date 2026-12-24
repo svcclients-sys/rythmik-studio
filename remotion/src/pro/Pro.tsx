@@ -26,6 +26,9 @@ export type ProBeat = {
   teaser?: string; // 1 à 2 mots pour le flash du teaser
 };
 
+export type VWord = { t: string; s: number; e: number }; // mot prononcé, secondes depuis le début du fichier voix
+
+// Zone sûre (TikTok / Reels / Shorts) : rien d'important au-dessus de 220 px, sous 1480 px, ni à droite de 960 px.
 export type ProCfg = {
   brand: "rythmikhits" | "googjet";
   palette: { bg: string; bg2: string; accent: string; glow: string; deep: string };
@@ -37,7 +40,7 @@ export type ProCfg = {
   cta: { label: string; site: string };
   disclaimer?: string;
   // voix off : fichiers public/<dir>/<id>.wav (id = hook, id de chaque séquence, ending, endcard) et leurs durées en secondes
-  voice?: { dir: string; durs: Record<string, number> }; // mention légale fixe en bas (ex. « pas un conseil fiscal »)
+  voice?: { dir: string; durs: Record<string, number>; words?: Record<string, VWord[]> };
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -127,11 +130,11 @@ const Icon3D: React.FC<{ name: string; size: number; x: number; y: number; z: nu
 };
 
 const ICON_SLOTS = [
-  { x: 540, y: 640, z: 0, s: 470 },
-  { x: 200, y: 520, z: -260, s: 250 },
-  { x: 880, y: 560, z: -220, s: 260 },
-  { x: 250, y: 900, z: -120, s: 200 },
-  { x: 850, y: 920, z: -140, s: 200 },
+  { x: 540, y: 580, z: 0, s: 420 },
+  { x: 230, y: 500, z: -260, s: 230 },
+  { x: 850, y: 500, z: -260, s: 230 },
+  { x: 260, y: 820, z: -140, s: 180 },
+  { x: 820, y: 820, z: -140, s: 180 },
 ];
 
 // ---------- séquence ----------
@@ -153,11 +156,11 @@ const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = 
           })}
         </AbsoluteFill>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 50, right: 50, top: 1140, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 130, right: 130, top: 960, textAlign: "center" }}>
         {b.kicker && (
           <div style={{ display: "inline-block", marginBottom: 22, fontFamily: FONT, fontWeight: 900, fontSize: 38, letterSpacing: 4, color: "#111", background: p.accent, padding: "8px 26px", borderRadius: 10, transform: `scale(${spring({ frame: t, fps: FPS, config: { damping: 14 } })})`, boxShadow: `0 0 30px ${p.accent}88` }}>{b.kicker}</div>
         )}
-        <Text3D text={b.text} t={t - 4} size={words(b.text) > 9 ? 66 : 80} accent={p.accent} deep={p.deep} />
+        <Text3D text={b.text} t={t - 4} size={words(b.text) > 9 ? 62 : words(b.text) > 5 ? 72 : 82} accent={p.accent} deep={p.deep} />
         {b.poll && (
           <div style={{ display: "flex", gap: 30, justifyContent: "center", marginTop: 46 }}>
             {b.poll.map((c, i) => {
@@ -189,8 +192,8 @@ const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
   const word = b.teaser ?? b.text.replace(/\*/g, "").split(/\s+/).slice(0, 2).join(" ");
   return (
     <AbsoluteFill style={{ transform: `scale(${zoom}) rotate(${tilt * 0.3}deg)` }}>
-      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 190, top: 420, width: 700, height: 700, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
-      <div style={{ position: "absolute", left: 40, right: 40, top: 1180, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 120, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
+      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 220, top: 330, width: 640, height: 640, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      <div style={{ position: "absolute", left: 120, right: 120, top: 1040, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 108, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
       <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.6 - k * 0.25) }} />
     </AbsoluteFill>
   );
@@ -209,24 +212,56 @@ const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len 
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
       <AbsoluteFill style={{ perspective: 1400 }}>
-        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 300, top: 300, width: 480, height: 480, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 320, top: 270, width: 440, height: 440, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 40, right: 40, top: 860, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 90, right: 90, top: 760, textAlign: "center" }}>
         <div style={{ transform: `scale(${2.2 - 1.2 * slam})`, opacity: Math.min(1, slam * 2) }}>
-          <Text3D text={cfg.hook.top} t={99} size={78} accent={p.accent} deep={p.deep} />
+          <Text3D text={cfg.hook.top} t={99} size={74} accent={p.accent} deep={p.deep} />
         </div>
         <div style={{ marginTop: 10, transform: `scale(${2.4 - 1.4 * slam2})`, opacity: Math.min(1, slam2 * 2) }}>
-          <Text3D text={`*${cfg.hook.accent}*`} t={99} size={104} accent={p.accent} deep={p.deep} />
+          <Text3D text={`*${cfg.hook.accent}*`} t={99} size={96} accent={p.accent} deep={p.deep} />
         </div>
       </div>
       {bt > -2 && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1420, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${bell})` }}>
-          <Img src={ico("bell")} style={{ width: 200, height: 200, transform: `rotate(${swing}deg)`, transformOrigin: "50% 8%", filter: `drop-shadow(0 0 40px ${p.accent})` }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1210, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${bell})` }}>
+          <Img src={ico("bell")} style={{ width: 170, height: 170, transform: `rotate(${swing}deg)`, transformOrigin: "50% 8%", filter: `drop-shadow(0 0 40px ${p.accent})` }} />
           <div style={{ marginTop: 6, fontFamily: FONT, fontWeight: 900, fontSize: 36, color: "#111", background: "#FFD23F", padding: "6px 22px", borderRadius: 10, letterSpacing: 2 }}>🔔 ACTIVE LA CLOCHE</div>
         </div>
       )}
       <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.7 - t * 0.12) }} />
     </AbsoluteFill>
+  );
+};
+
+
+// ---------- sous-titres mot à mot (2 à 3 mots, mot-clé en jaune), calés sur la voix ----------
+const Captions: React.FC<{ ws: VWord[]; t: number; keys: string[]; accent: string }> = ({ ws, t, keys, accent }) => {
+  const sec = t / FPS;
+  const groups: VWord[][] = [];
+  for (const w of ws) {
+    const g = groups[groups.length - 1];
+    if (!g || g.length >= 3 || /[.,!?:;…]$/.test(g[g.length - 1].t) || g.map((x) => x.t).join(" ").length + w.t.length > 20) groups.push([w]);
+    else g.push(w);
+  }
+  const gi = groups.findIndex((g, i) => sec >= g[0].s - 0.05 && (i === groups.length - 1 ? sec <= g[g.length - 1].e + 0.4 : sec < groups[i + 1][0].s - 0.05));
+  if (gi < 0) return null;
+  const g = groups[gi];
+  const k = spring({ frame: t - Math.round(g[0].s * FPS), fps: FPS, config: { damping: 14, mass: 0.5 } });
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9à-ÿ%€$]/g, "");
+  return (
+    <div style={{ position: "absolute", left: 130, right: 130, top: 1372, display: "flex", justifyContent: "center", zIndex: 5 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 16px", padding: "10px 26px", borderRadius: 18, background: "rgba(0,0,0,0.55)", transform: `scale(${0.85 + 0.15 * k})` }}>
+        {g.map((w, i) => {
+          const on = sec >= w.s - 0.03;
+          const key = /\d/.test(w.t) || keys.includes(norm(w.t));
+          return (
+            <span key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 52, whiteSpace: "nowrap", textTransform: "uppercase", color: key ? "#FFD23F" : "white", opacity: on ? 1 : 0.45, WebkitTextStroke: "2px #000", textShadow: "0 4px 0 #000" }}>
+              {w.t.replace(/[.,!?:;…]+$/, "")}
+            </span>
+          );
+        })}
+      </div>
+    </div>
   );
 };
 
@@ -236,10 +271,10 @@ const Ending: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
     <AbsoluteFill>
       <AbsoluteFill style={{ perspective: 1400 }}>
         {cfg.ending.icons.slice(0, 2).map((n, i) => (
-          <Icon3D key={n} name={n} size={330} x={i === 0 ? 300 : 780} y={650} z={0} t={t} delay={i * 5} glow={i === 0 ? p.accent : p.glow} spin />
+          <Icon3D key={n} name={n} size={330} x={i === 0 ? 330 : 750} y={600} z={0} t={t} delay={i * 5} glow={i === 0 ? p.accent : p.glow} spin />
         ))}
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 50, right: 50, top: 1050, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 130, right: 130, top: 960, textAlign: "center" }}>
         <Text3D text={cfg.ending.question} t={t - 4} size={74} accent={p.accent} deep={p.deep} />
         <div style={{ marginTop: 34, display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#111", background: "white", padding: "12px 30px", borderRadius: 40, transform: `scale(${spring({ frame: t - 18, fps: FPS, config: { damping: 12 } }) * (1 + 0.04 * Math.sin(t / 4))})` }}>{cfg.ending.sub}</div>
       </div>
@@ -286,11 +321,14 @@ export function makePro(cfg: ProCfg) {
         {f < teaserLen && <Teaser cfg={cfg} t={f} />}
         {f >= teaserLen && f < teaserLen + hookLen && <Hook cfg={cfg} t={f - teaserLen} len={hookLen} />}
         {cur && <BeatView b={cur.b} t={f - cur.from} len={cur.len} cfg={cfg} />}
+        {cur && !cur.b.poll && cfg.voice?.words?.[cur.b.id] && (
+          <Captions ws={cfg.voice.words[cur.b.id]} t={f - cur.from - 4} accent={cfg.palette.accent} keys={(cur.b.text.match(/\*[^*]+\*/g) ?? []).join(" ").replace(/\*/g, "").split(/\s+/).map((x) => x.toLowerCase().replace(/[^a-z0-9à-ÿ%€$]/g, ""))} />
+        )}
         {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
         {/* logo discret */}
-        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 40, top: 150, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
+        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 60, top: 220, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
         {cfg.disclaimer && f >= teaserLen + hookLen && f < endCard && (
-          <div style={{ position: "absolute", left: 200, right: 60, top: 170, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
+          <div style={{ position: "absolute", left: 260, right: 130, top: 236, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
         )}
         <Finish />
         <AbsoluteFill style={{ zIndex: 10 }}>

@@ -59,3 +59,9 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - VOIX ELEVENLABS ACTIVE (19/12) : voice_id oS9I1bxYosspiVgAAHde (« Homem africain », clone de l'utilisateur), modèle eleven_v4, une génération par phrase, puis atempo 1.25 + contrôle Whisper. Prononce bien les mots anglais (Buy, Borrow, step-up in basis) : meilleure que le clone local Chatterbox.
 - Moteur Pro : champ `voice` (public/<dir>/<id>.wav + durées) ; chaque séquence s'allonge selon sa phrase ; musique ×0.45 et bruitages ×0.45 sous la voix (sinon l'accroche est masquée).
 - ProRiches avec voix : out/pro-riches-voix_leger.mp4 (66,9 s).
+
+## 24/12/2026 — Zone sûre, sous-titres, vidéos B et C
+- Moteur Pro : tout le contenu est dans la zone sûre (y 220–1480, marges latérales de 130 px, centré). Logo à top 220, mention légale à top 236.
+- Sous-titres mot à mot (`voice.words`), calculés à partir de l'horodatage ElevenLabs : (t − début du 1er mot) / 1,25. 3 mots ou 20 caractères maximum, chiffres et mots *étoilés* en jaune, masqués pendant les sondages.
+- ProDroits (B, Rythmik Hits, histoire fictive affichée comme telle) et ProRetard (C, Googjet, règlement CE 261/2004) : voix ElevenLabs dans voix/pro-b-11 et voix/pro-c-11.
+- Meilleures heures (Paris) : Rythmik Hits TikTok 20 h, Instagram 18 h, YouTube 21 h, Facebook sans données (18 h). Googjet TikTok 19 h, Instagram 17 h, YouTube et Facebook sans données (17 h).

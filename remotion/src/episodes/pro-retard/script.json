@@ -1,0 +1,13 @@
+{
+ "hook": "Ton vol a trois heures de retard ? La compagnie te doit peut-être six cents euros. Active la cloche.",
+ "regle": "C'est la règle européenne : trois heures de retard ou plus, à l'arrivée.",
+ "p250": "Deux cent cinquante euros, pour un vol de moins de mille cinq cents kilomètres.",
+ "p400": "Quatre cents euros, jusqu'à trois mille cinq cents kilomètres.",
+ "p600": "Et jusqu'à six cents euros, au-delà.",
+ "poll": "Et toi, tu as déjà réclamé ? Un, oui. Deux, jamais.",
+ "zone": "Ça marche pour les vols au départ de l'Europe, ou vers l'Europe avec une compagnie européenne.",
+ "sauf": "Sauf circonstances extraordinaires, comme une tempête.",
+ "carte": "Garde ta carte d'embarquement, et réclame directement à la compagnie.",
+ "ending": "Ça t'est déjà arrivé ? Écris RETARD en commentaire.",
+ "endcard": "Compare tes vols sur trois W point Googjet point com."
+}
