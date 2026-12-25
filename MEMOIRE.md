@@ -66,4 +66,5 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - ProDroits (B, Rythmik Hits, histoire fictive affichée comme telle) et ProRetard (C, Googjet, règlement CE 261/2004) : voix ElevenLabs dans voix/pro-b-11 et voix/pro-c-11.
 - ProJayZ (Rythmik Hits, niche mystique « Rumeur ou réalité ? ») : voix dans voix/pro-jayz-11. Présenté comme rumeur, aucune photo de l'artiste, sources NPR 2009 / Vulture 2014 / Decoded 2010 en 1er commentaire. Leçon : « aucune preuve » mal prononcé par le clone (« creuve ») → dire « zéro preuve ». Vérifier chaque ligne avec Whisper, et un doute avec le modèle medium.
 - Règle validée le 24/12/2026 : mention « contenu IA » toujours cochée (TikTok + YouTube) pour les vidéos avec voix clonée ; voir REGLES_PRODUCTION.md.
+- 25/12/2026 : l'utilisateur autorise la création et la publication automatiques + réponses automatiques. Procédure : AUTOPILOTE.md ; journal : memoire/journal_auto.md.
 - Meilleures heures (Paris) : Rythmik Hits TikTok 20 h, Instagram 18 h, YouTube 21 h, Facebook sans données (18 h). Googjet TikTok 19 h, Instagram 17 h, YouTube et Facebook sans données (17 h).

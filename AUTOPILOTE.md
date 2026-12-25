@@ -1,0 +1,81 @@
+# Pilote automatique Rythmik Hits / Googjet
+
+**Autorisation de l'utilisateur, 25/12/2026** : « Je te donne autorisation de générer, créer des vidéos et poster en automatique, toi qui sais les statistiques et tu sais comment t'adapter selon le résultat de chaque vidéo postée, et répondre en automatique. »
+Cette autorisation remplace la règle « l'utilisateur valide chaque post », pour les profils Upload-Post **default** (Rythmik Hits) et **@Rythmik** (Googjet) uniquement. **Jamais le profil « Djos »** (personnel).
+
+Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligatoires. En cas de doute sur un sujet ou un fait : **on saute le sujet**, on ne publie pas.
+
+---
+
+## Exécution quotidienne (tâche programmée, chaque jour vers 10 h 47, heure de Paris)
+
+### 0. Préparer
+1. Ajouter le dépôt `svcclients-sys/rythmik-studio` (outil add_repo), le cloner, puis lire CLAUDE.md, REGLES_PRODUCTION.md, MEMOIRE.md, AUTOPILOTE.md et `memoire/journal_auto.md`.
+2. `bash outils/installer.sh` (crée /home/user/video-studio), sinon `cd remotion && npm ci`. La musique est dans `public/sons/kit`, les icônes dans `public/icons3d`.
+3. Vérifier `memoire/pause.md` : s'il existe et contient « PAUSE », ne rien publier, envoyer une notification et s'arrêter.
+
+### 1. Mesurer (avant de créer)
+- `get_analytics` pour default (TikTok, Instagram, YouTube, Facebook, page 103504295105172) et @Rythmik (page 1260837333789986).
+- `get_post_analytics` / `get_history` pour les vidéos des 7 derniers jours.
+- Score de chaque vidéo à 48 h : `commentaires × 5 + partages × 4 + enregistrements × 3 + likes + abonnés gagnés × 10`, divisé par les vues × 1 000. Le noter dans `memoire/journal_auto.md`.
+
+### 2. S'adapter (règles fixes)
+- **Rubrique** : prendre celle du jour (tableau ci-dessous). Si une rubrique fait 2 fois de suite moins de la moitié du score moyen, la remplacer le jeudi suivant par la rubrique la meilleure du moment. Une rubrique qui fait plus de 1,5 × la moyenne passe à 2 créneaux par semaine.
+- **Durée** : cible 25 à 35 s. Si la durée moyenne YouTube baisse, raccourcir de 5 s (minimum 20 s). Si la rétention monte, garder.
+- **Heures** : relire `get_best_times` chaque lundi et ajuster si un réseau donne une heure avec une confiance moyenne ou haute.
+- **Sujets** : priorité aux sujets demandés en commentaire (« quelle rumeur pour le prochain épisode ? »), puis aux tendances (vidiq_trending_videos, recherche web).
+- Noter chaque décision et sa raison dans le journal.
+
+| Jour | Rythmik Hits | Googjet |
+|---|---|---|
+| Lundi | 💰 Argent de la musique (+ bilan hebdo, voir § 6) | — |
+| Mardi | 👁️ Rumeur ou réalité ? (épisode numéroté) | ✈️ Vidéo voyage |
+| Mercredi | 📰 Actu rap et afro | — |
+| Jeudi | ⚖️ Droits et business de l'artiste | ✈️ Vidéo voyage |
+| Vendredi | 🗳️ Débat « 1 ou 2 » | — |
+| Samedi | 💬 Réponse aux meilleurs commentaires (texte affiché, pas de nom de personne privée sans emoji/pseudo public) | ✈️ Vidéo voyage |
+| Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
+
+### 3. Créer
+1. **Recherche** : au moins 2 sources fiables pour chaque fait (Firecrawl). Un fait à une seule source est attribué (« selon… »). Rien d'inventé.
+2. **Script** : structure obligatoire (teaser rapide, question choc, cloche « ACTIVE LA CLOCHE », 3-4 explications, sondage « 1 ou 2 » au milieu, question finale). Phrases courtes.
+3. **Voix** : ElevenLabs, flow DBEqbyLqN97Kfs3IhKAX, voix oS9I1bxYosspiVgAAHde, modèle eleven_v4, 1 prise par ligne, plus une ligne `endcard` : « Playlist dispo en bio. Abonne-toi sur YouTube, et rendez-vous sur www.rythmikhits.com. » (Googjet : www.googjet.com). Toujours « Googjet », jamais « Google jet ».
+4. **Traitement** : chaîne ffmpeg de MEMOIRE.md (×1,25), horodatage mot à mot `(t − début) / 1,25`.
+5. **Contrôle voix** : Whisper small (fr) sur chaque ligne avec 200 ms de silence ajouté. Mot douteux → Whisper medium. Mot mal prononcé → réécrire la phrase autrement et régénérer (maximum 2 essais, sinon reformuler sans ce mot).
+6. **Épisode** : `remotion/src/episodes/auto-AAAAMMJJ-<slug>/` sur le modèle de `pro-jayz`, enregistré dans `src/Root.tsx`. Icônes 3D uniquement, **aucune photo de personne réelle**.
+7. **Rendu** : `npx remotion render src/index.ts <Id> out/<slug>.mp4 --concurrency=4 --crf=20 --log=error`.
+8. **Contrôle image** : planche contact 16 images avec les lignes de zone sûre (220 px, 1480 px, 960 px). Rien ne dépasse, aucun « ? » seul en début de ligne. Sinon corriger et refaire le rendu.
+
+### 4. Publier
+- create_media_upload → PUT → complete_media_upload → upload_video avec `scheduledDate` le jour même, `timezone: Europe/Paris`.
+- Rythmik Hits : Instagram + Facebook 18 h (Reels), TikTok 20 h, YouTube Shorts 21 h. Googjet : Instagram + Facebook + YouTube 17 h, TikTok 19 h.
+- Description : accroche + question + « 🎧 Playlist dispo en bio · ▶️ YouTube @rythmikhits · www.rythmikhits.com » + **5 hashtags**. Sources dans `firstComment`, jamais à l'écran.
+- Mention IA : `tiktokIsAiGenerated: true`, `youtubeContainsSyntheticMedia: true`.
+- Googjet : « Publicité · liens affiliés » dans la description, `brandContentToggle: true` sur TikTok, `youtubeHasPaidProductPlacement: true`.
+- Vérifier avec `list_scheduled` que chaque créneau existe.
+
+### 5. Consigner
+- Ajouter dans `memoire/journal_auto.md` : date, sujet, rubrique, sources, durée, job_id, scores de la veille, décisions.
+- Commit + push sur main (jamais voix/, clés, .env).
+- Notification de fin (push) : ce qui a été programmé, les chiffres clés, tout problème.
+
+### 6. Le lundi en plus : bilan hebdo
+`memoire/bilan_AAAA-MM-JJ.md` : abonnés gagnés par réseau, commentaires, durée moyenne YouTube, portée Facebook, top 3 et flop 3 avec l'explication, décisions pour la semaine. Comparaison avec les cibles de `memoire/planning_croissance_engagement.md`.
+
+---
+
+## Réponses automatiques
+- Gérées par les règles Upload-Post (create_autodm_rule), qui tournent en continu côté serveur.
+- Lors de chaque exécution quotidienne, vérifier `list_autodm_rules` et `get_autodm_logs` : une règle en erreur est signalée dans la notification.
+- Ne jamais modifier le texte d'une règle ni en créer une nouvelle sans l'accord de l'utilisateur (la plateforme exige un aperçu validé).
+
+## Interdits absolus (même en automatique)
+- Affirmer qu'un artiste appartient à une société secrète, a fait un pacte, a commis un crime ou est malade.
+- Photo d'une personne réelle, photo des filles de Fally, photo de paparazzi.
+- Chanson protégée dans le rendu.
+- Montage financier illégal ; tout sujet fiscal finit par « Ceci n'est pas un conseil fiscal, parle à un expert-comptable ».
+- Publier sur le profil Djos ; payer quoi que ce soit hors crédits ElevenLabs déjà inclus dans l'abonnement.
+- Si les crédits ElevenLabs restants passent sous 15 000 : ne plus générer, prévenir l'utilisateur.
+
+## Arrêter le pilote
+L'utilisateur peut dire « stop » dans la conversation, ou créer `memoire/pause.md` contenant « PAUSE ».
