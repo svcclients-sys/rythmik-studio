@@ -11,7 +11,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 
 ### 0. Préparer
 1. Ajouter le dépôt `svcclients-sys/rythmik-studio` (outil add_repo), le cloner, puis lire CLAUDE.md, REGLES_PRODUCTION.md, MEMOIRE.md, AUTOPILOTE.md et `memoire/journal_auto.md`.
-2. `bash outils/installer.sh` (crée /home/user/video-studio), sinon `cd remotion && npm ci`. La musique est dans `public/sons/kit`, les icônes dans `public/icons3d`.
+2. **Ne pas lancer outils/installer.sh** (il échoue dans une session neuve). Faire : `cd remotion && npm ci`, puis rendre avec `--browser-executable=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)`. Les voix générées vont dans `remotion/public/voix/<dossier>` (non versionné). La musique est dans `public/sons/kit`, les icônes dans `public/icons3d`. Whisper : `pip install -q openai-whisper` s'il manque.
 3. Vérifier `memoire/pause.md` : s'il existe et contient « PAUSE », ne rien publier, envoyer une notification et s'arrêter.
 4. `list_scheduled` : si une vidéo est déjà programmée ce jour-là sur un profil, ne pas en créer une autre pour ce profil (faire seulement les étapes 1, 2 et 5). Avant le 28/12/2026, ne rien créer.
 
