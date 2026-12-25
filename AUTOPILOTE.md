@@ -39,6 +39,12 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 | Samedi | 🔥 Sujet du moment musique n° 2 ou débat « 1 ou 2 » entre deux sons / artistes | ✈️ Vidéo voyage |
 | Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
 
+**Formats musique demandés par l'utilisateur (25/12/2026)**, à faire tourner dans les rubriques (Vendredi en priorité, et dès qu'un sujet colle à l'actu) :
+- 📝 **Paroles dévoilées** : ce que veut vraiment dire un son en anglais ou en lingala, expliqué en français. Citer au plus 1 ou 2 courtes lignes (droit de citation), jamais le texte entier ni l'audio original ; le reste en paraphrase. Traduction lingala : s'appuyer sur une source (interview de l'artiste, article, traduction publiée) ; sinon dire « traduction approximative ».
+- 🎙️ **Secrets de studio** : l'histoire d'un album ou d'un son au moment où il a été créé (studio, featuring, anecdote).
+- 🎧 **Révélé en podcast/interview** : un moment fort qu'un artiste a raconté lui-même dans un podcast ou une interview, avec la source exacte (émission, date) et la citation exacte.
+- Zones : musique française et francophone (dont rumba/afro congolaise), Nigeria (afrobeats), et grands artistes mondiaux connus. Choisir le sujet le plus intéressant / le plus recherché du moment.
+
 **Veille obligatoire chaque jour avant de choisir le sujet** (sans Firecrawl ni vidIQ, retirés par l'utilisateur le 25/12/2026) : WebSearch « actu rap / afro / clash / buzz musique » des dernières 48 h, pages lues avec WebFetch, et les vidéos qui marchent le mieux sur nos comptes (Upload-Post get_analytics / get_post_analytics). Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.
 
 **Polémiques** : on raconte ce qui s'est passé et ce que chacun a dit, avec sources et citations exactes ; on ne prend pas parti, on ne relaie aucune accusation non prouvée (crime, maladie, vie privée), on n'insulte personne, et on pose la question « Et toi, t'en penses quoi ? ». Pas de mineur, pas de personne privée.
