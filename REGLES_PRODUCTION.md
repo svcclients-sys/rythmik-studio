@@ -39,3 +39,6 @@
 - Googjet porte la mention « Publicité · liens affiliés » (« Contenu de marque » sur TikTok).
 - **Publication automatique autorisée depuis le 25/12/2026** pour Rythmik Hits et Googjet (jamais le profil Djos), selon AUTOPILOTE.md et ses garde-fous. Avant cette date : l'utilisateur validait chaque post.
 - **Mention « contenu IA » toujours cochée** (règle validée par l'utilisateur le 24/12/2026) : toute vidéo avec la voix clonée ElevenLabs ou des visuels générés par IA est publiée avec `tiktokIsAiGenerated: true` sur TikTok et `youtubeContainsSyntheticMedia: true` sur YouTube (Instagram/Facebook : `instagramIsAiGenerated: true` si des visuels sont générés par IA). Par prudence, surtout sur les sujets qui concernent une vraie personne.
+
+## Thème Rythmik Hits (règle utilisateur du 25/12/2026)
+Rythmik Hits ne parle QUE de musique : artistes, sons, albums, concerts, clashs entre artistes, business et droits de la musique, conseils aux artistes. Aucun autre thème (pas de développement personnel, pas de célébrités/argent hors musique).

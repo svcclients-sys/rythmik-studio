@@ -36,6 +36,8 @@ import { ProMontero, PRO_MONTERO_FRAMES } from "./episodes/pro-montero/Episode";
 import { ProRiches, PRO_RICHES_FRAMES } from "./episodes/pro-riches/Episode";
 import { ProDroits, PRO_DROITS_FRAMES } from "./episodes/pro-droits/Episode";
 import { ProJayZ, PRO_JAYZ_FRAMES } from "./episodes/pro-jayz/Episode";
+import { AutoCodeNoir, AUTO_CODENOIR_FRAMES } from "./episodes/auto-20261226-codenoir/Episode";
+import { AutoBagage, AUTO_BAGAGE_FRAMES } from "./episodes/auto-20261226-bagage/Episode";
 import { ProRetard, PRO_RETARD_FRAMES } from "./episodes/pro-retard/Episode";
 import { PiloteRome30, PILOTE_ROME_30_FRAMES } from "./episodes/pilote-rome-30/Episode";
 import { PolSch, POL_SCH_FRAMES } from "./episodes/pol-sch/Episode";
@@ -85,6 +87,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ProRiches" component={ProRiches} durationInFrames={PRO_RICHES_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="ProDroits" component={ProDroits} durationInFrames={PRO_DROITS_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="ProJayZ" component={ProJayZ} durationInFrames={PRO_JAYZ_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="AutoCodeNoir" component={AutoCodeNoir} durationInFrames={AUTO_CODENOIR_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="AutoBagage" component={AutoBagage} durationInFrames={AUTO_BAGAGE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="ProRetard" component={ProRetard} durationInFrames={PRO_RETARD_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="GjRome30" component={GjRome30} durationInFrames={GJ_ROME_30_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ variant: "nuit" as const }} />
       <Composition id="PiloteRome30" component={PiloteRome30} durationInFrames={PILOTE_ROME_30_FRAMES} fps={30} width={1080} height={1920} />

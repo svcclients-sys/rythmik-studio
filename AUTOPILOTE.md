@@ -27,14 +27,16 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 - **Sujets** : priorité aux sujets demandés en commentaire (« quelle rumeur pour le prochain épisode ? »), puis aux tendances (WebSearch).
 - Noter chaque décision et sa raison dans le journal.
 
+> **Règle utilisateur du 25/12/2026 : sur Rythmik Hits, UNIQUEMENT des sujets liés à la musique** (artistes, sons, albums, concerts, clashs, business de la musique, conseils aux artistes). Rien d'autre : pas de développement personnel, pas d'argent ou de célébrités hors musique, pas de société. Un sujet qui ne parle pas de musique est refusé, même s'il fait le buzz.
+
 | Jour | Rythmik Hits | Googjet |
 |---|---|---|
 | Lundi | 🔥 Sujet du moment (actu musique la plus chaude des dernières 48 h) + bilan hebdo (§ 6) | — |
 | Mardi | 👁️ Rumeur ou réalité ? (épisode numéroté) | ✈️ Vidéo voyage |
-| Mercredi | ⚡ Polémique sur la toile (clash, buzz, débat qui enflamme les réseaux) | — |
+| Mercredi | ⚡ Polémique musique (clash entre artistes, buzz autour d'un son, d'un album ou d'un concert) | — |
 | Jeudi | 🎤 Conseils musique (argent, droits, contrats, se lancer, se faire connaître) | ✈️ Vidéo voyage |
-| Vendredi | 🧠 Développement personnel (mental, discipline, confiance, argent ; appuyé sur des études ou des auteurs nommés) | — |
-| Samedi | 🔥 Sujet du moment n° 2 ou débat « 1 ou 2 » | ✈️ Vidéo voyage |
+| Vendredi | 🎧 Histoire d'un son ou d'un album (secrets de création, records, chiffres d'écoute) | — |
+| Samedi | 🔥 Sujet du moment musique n° 2 ou débat « 1 ou 2 » entre deux sons / artistes | ✈️ Vidéo voyage |
 | Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
 
 **Veille obligatoire chaque jour avant de choisir le sujet** (sans Firecrawl ni vidIQ, retirés par l'utilisateur le 25/12/2026) : WebSearch « actu rap / afro / clash / buzz musique » des dernières 48 h, pages lues avec WebFetch, et les vidéos qui marchent le mieux sur nos comptes (Upload-Post get_analytics / get_post_analytics). Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.

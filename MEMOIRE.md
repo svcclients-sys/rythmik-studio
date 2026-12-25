@@ -68,3 +68,4 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - Règle validée le 24/12/2026 : mention « contenu IA » toujours cochée (TikTok + YouTube) pour les vidéos avec voix clonée ; voir REGLES_PRODUCTION.md.
 - 25/12/2026 : l'utilisateur autorise la création et la publication automatiques + réponses automatiques. Procédure : AUTOPILOTE.md ; journal : memoire/journal_auto.md.
 - Meilleures heures (Paris) : Rythmik Hits TikTok 20 h, Instagram 18 h, YouTube 21 h, Facebook sans données (18 h). Googjet TikTok 19 h, Instagram 17 h, YouTube et Facebook sans données (17 h).
+- 25/12/2026 : Rythmik Hits = uniquement des sujets musique (règle utilisateur).
