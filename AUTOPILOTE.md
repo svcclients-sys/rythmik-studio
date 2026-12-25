@@ -18,7 +18,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 ### 1. Mesurer (avant de créer)
 - `get_analytics` pour default (TikTok, Instagram, YouTube, Facebook, page 103504295105172) et @Rythmik (page 1260837333789986).
 - `get_post_analytics` / `get_history` pour les vidéos des 7 derniers jours.
-- Score de chaque vidéo à 48 h : `commentaires × 5 + partages × 4 + enregistrements × 3 + likes + abonnés gagnés × 10`, divisé par les vues × 1 000. Le noter dans `memoire/journal_auto.md`.
+- Score de chaque vidéo à 48 h (par rubrique) : `commentaires × 5 + partages × 4 + enregistrements × 3 + likes + abonnés gagnés × 10`, divisé par les vues × 1 000. Le noter dans `memoire/journal_auto.md`.
 
 ### 2. S'adapter (règles fixes)
 - **Rubrique** : prendre celle du jour (tableau ci-dessous). Si une rubrique fait 2 fois de suite moins de la moitié du score moyen, la remplacer le jeudi suivant par la rubrique la meilleure du moment. Une rubrique qui fait plus de 1,5 × la moyenne passe à 2 créneaux par semaine.
@@ -29,13 +29,17 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 
 | Jour | Rythmik Hits | Googjet |
 |---|---|---|
-| Lundi | 💰 Argent de la musique (+ bilan hebdo, voir § 6) | — |
+| Lundi | 🔥 Sujet du moment (actu musique la plus chaude des dernières 48 h) + bilan hebdo (§ 6) | — |
 | Mardi | 👁️ Rumeur ou réalité ? (épisode numéroté) | ✈️ Vidéo voyage |
-| Mercredi | 📰 Actu rap et afro | — |
-| Jeudi | ⚖️ Droits et business de l'artiste | ✈️ Vidéo voyage |
-| Vendredi | 🗳️ Débat « 1 ou 2 » | — |
-| Samedi | 💬 Réponse aux meilleurs commentaires (texte affiché, pas de nom de personne privée sans emoji/pseudo public) | ✈️ Vidéo voyage |
+| Mercredi | ⚡ Polémique sur la toile (clash, buzz, débat qui enflamme les réseaux) | — |
+| Jeudi | 🎤 Conseils musique (argent, droits, contrats, se lancer, se faire connaître) | ✈️ Vidéo voyage |
+| Vendredi | 🧠 Développement personnel (mental, discipline, confiance, argent ; appuyé sur des études ou des auteurs nommés) | — |
+| Samedi | 🔥 Sujet du moment n° 2 ou débat « 1 ou 2 » | ✈️ Vidéo voyage |
 | Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
+
+**Veille obligatoire chaque jour avant de choisir le sujet** : vidiq_trending_videos, vidiq_instagram_tiktok_outlier_search (musique, rap, afro, développement personnel, francophone), recherche web « actu rap / afro / clash » des dernières 48 h. Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.
+
+**Polémiques** : on raconte ce qui s'est passé et ce que chacun a dit, avec sources et citations exactes ; on ne prend pas parti, on ne relaie aucune accusation non prouvée (crime, maladie, vie privée), on n'insulte personne, et on pose la question « Et toi, t'en penses quoi ? ». Pas de mineur, pas de personne privée.
 
 ### 3. Créer
 1. **Recherche** : au moins 2 sources fiables pour chaque fait (Firecrawl). Un fait à une seule source est attribué (« selon… »). Rien d'inventé.

@@ -11,3 +11,4 @@ Une entrée par exécution : date, sujet, rubrique, sources, durée, job_id, sco
 - Tâche programmée trig_01UdFr1iREKUtK4uBSCAGek1, chaque jour 10 h 47 (Paris), session neuve, notification push.
 - À faire par l'utilisateur sur la page de la tâche : ajouter les connecteurs Upload-Post, ElevenLabs, Firecrawl, vidIQ et le dépôt rythmik-studio.
 - Réponses automatiques (TikTok, YouTube, Instagram, Facebook de Rythmik Hits) : aperçus prêts, en attente de l'accord de l'utilisateur sur les textes.
+- 25/12 soir : l'utilisateur veut des sujets du moment, polémiques, conseils musique et développement personnel → rubriques mises à jour dans AUTOPILOTE.md. Réponses automatiques ACTIVÉES : TikTok rule_eb6d5c3273a047b8b7a5011d, YouTube rule_c1edbf23d90b489c98861212, Instagram rule_5c66bc27375444ca94d73f41, Facebook rule_e9f6984ea4684f89b49ae129.
