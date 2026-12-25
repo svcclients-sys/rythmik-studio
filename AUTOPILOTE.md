@@ -24,7 +24,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 - **Rubrique** : prendre celle du jour (tableau ci-dessous). Si une rubrique fait 2 fois de suite moins de la moitié du score moyen, la remplacer le jeudi suivant par la rubrique la meilleure du moment. Une rubrique qui fait plus de 1,5 × la moyenne passe à 2 créneaux par semaine.
 - **Durée** : cible 25 à 35 s. Si la durée moyenne YouTube baisse, raccourcir de 5 s (minimum 20 s). Si la rétention monte, garder.
 - **Heures** : relire `get_best_times` chaque lundi et ajuster si un réseau donne une heure avec une confiance moyenne ou haute.
-- **Sujets** : priorité aux sujets demandés en commentaire (« quelle rumeur pour le prochain épisode ? »), puis aux tendances (vidiq_trending_videos, recherche web).
+- **Sujets** : priorité aux sujets demandés en commentaire (« quelle rumeur pour le prochain épisode ? »), puis aux tendances (WebSearch).
 - Noter chaque décision et sa raison dans le journal.
 
 | Jour | Rythmik Hits | Googjet |
@@ -37,12 +37,12 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 | Samedi | 🔥 Sujet du moment n° 2 ou débat « 1 ou 2 » | ✈️ Vidéo voyage |
 | Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
 
-**Veille obligatoire chaque jour avant de choisir le sujet** : vidiq_trending_videos, vidiq_instagram_tiktok_outlier_search (musique, rap, afro, développement personnel, francophone), recherche web « actu rap / afro / clash » des dernières 48 h. Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.
+**Veille obligatoire chaque jour avant de choisir le sujet** (sans Firecrawl ni vidIQ, retirés par l'utilisateur le 25/12/2026) : WebSearch « actu rap / afro / clash / buzz musique » des dernières 48 h, pages lues avec WebFetch, et les vidéos qui marchent le mieux sur nos comptes (Upload-Post get_analytics / get_post_analytics). Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.
 
 **Polémiques** : on raconte ce qui s'est passé et ce que chacun a dit, avec sources et citations exactes ; on ne prend pas parti, on ne relaie aucune accusation non prouvée (crime, maladie, vie privée), on n'insulte personne, et on pose la question « Et toi, t'en penses quoi ? ». Pas de mineur, pas de personne privée.
 
 ### 3. Créer
-1. **Recherche** : au moins 2 sources fiables pour chaque fait (Firecrawl). Un fait à une seule source est attribué (« selon… »). Rien d'inventé.
+1. **Recherche** : au moins 2 sources fiables pour chaque fait (WebSearch + WebFetch). Un fait à une seule source est attribué (« selon… »). Rien d'inventé.
 2. **Script** : structure obligatoire (teaser rapide, question choc, cloche « ACTIVE LA CLOCHE », 3-4 explications, sondage « 1 ou 2 » au milieu, question finale). Phrases courtes.
 3. **Voix** : ElevenLabs, flow DBEqbyLqN97Kfs3IhKAX, voix oS9I1bxYosspiVgAAHde, modèle eleven_v4, 1 prise par ligne, plus une ligne `endcard` : « Playlist dispo en bio. Abonne-toi sur YouTube, et rendez-vous sur www.rythmikhits.com. » (Googjet : www.googjet.com). Toujours « Googjet », jamais « Google jet ».
 4. **Traitement** : chaîne ffmpeg de MEMOIRE.md (×1,25), horodatage mot à mot `(t − début) / 1,25`.
