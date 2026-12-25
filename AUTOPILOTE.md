@@ -39,6 +39,8 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 | Samedi | 🔥 Sujet du moment musique n° 2 ou débat « 1 ou 2 » entre deux sons / artistes | ✈️ Vidéo voyage |
 | Dimanche | Post texte Facebook « question du soir » (upload_text) uniquement | — |
 
+**Leçons des chiffres (analyse du 25/12/2026, à respecter)** : `fast: true` obligatoire dans chaque épisode (la voix doit démarrer avant 0,6 s) ; durée Rythmik 25 à 35 s maximum (4 séquences maximum) ; un vrai nom d'artiste connu + le fait choc dans la 1re phrase ; jamais de sujet hors musique.
+
 **Formats musique demandés par l'utilisateur (25/12/2026)**, à faire tourner dans les rubriques (Vendredi en priorité, et dès qu'un sujet colle à l'actu) :
 - 📝 **Paroles dévoilées** : ce que veut vraiment dire un son en anglais ou en lingala, expliqué en français. Citer au plus 1 ou 2 courtes lignes (droit de citation), jamais le texte entier ni l'audio original ; le reste en paraphrase. Traduction lingala : s'appuyer sur une source (interview de l'artiste, article, traduction publiée) ; sinon dire « traduction approximative ».
 - 🎙️ **Secrets de studio** : l'histoire d'un album ou d'un son au moment où il a été créé (studio, featuring, anecdote).

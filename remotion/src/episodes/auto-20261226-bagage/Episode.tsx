@@ -7,6 +7,7 @@ import words from "./words11.json";
 // (montant en DTS, révisé ; non chiffré à l'écran). Sources : service-public.gouv.fr (F11370), ecologie.gouv.fr. Publicité · liens affiliés.
 export const { Component: AutoBagage, FRAMES: AUTO_BAGAGE_FRAMES } = makePro({
   brand: "googjet",
+  fast: true,
   palette: { bg: "#06141F", bg2: "#0E4A5C", accent: "#20C4B8", glow: "#FFB547", deep: "#002A33" },
   music: "musique_voyage.mp3",
   musicVol: 0.5,

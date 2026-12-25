@@ -16,3 +16,18 @@ Une entrée par exécution : date, sujet, rubrique, sources, durée, job_id, sco
 - 25/12 23 h : l'utilisateur veut commencer tout de suite. Restriction « rien avant le 28/12 » supprimée ; 2ᵉ créneau midi pour les sujets du moment.
 - 25/12 23 h : NOUVELLE RÈGLE utilisateur : « Sur Rythmik tout ce qui a à voir avec la musique, rien d'autre ». Développement personnel retiré, vendredi = histoire d'un son/album ; polémiques limitées au monde de la musique. Vidéos déjà programmées (droits « 1 million de vues… 0 € », Jay-Z, CODE NOIR) : toutes musique, conservées.
 - 25/12 23 h : nouveaux formats musique demandés : paroles EN/lingala expliquées en français, secrets de studio, révélations d'artistes en podcast ; zones France/francophone, Nigeria, stars mondiales → ajoutés dans AUTOPILOTE.md.
+
+## Analyse 25/12 23 h (demande utilisateur : « les vidéos Rythmik ne ramènent pas le public »)
+| Vidéo (Rythmik) | Durée | TikTok vues | restent à 2 s | temps moyen | Facebook | Instagram |
+|---|---|---|---|---|---|---|
+| Tiakola tournée (21/12) | 25 s | 1 832 | 50 % | 4,5 s | — | — |
+| Tiakola concert Abidjan (21/12) | 34 s | 906 (21 % par recherche) | 44 % | 4,8 s | 276 vues | — |
+| Contrat label 3 clauses (24/12) | 46 s | 721 | 34 % | 6,8 s | — | — |
+| Milliardaires (25/12, hors musique) | 67 s | 388 | 20 % | 3,1 s | 29 vues | 59 vues, 72 % zappé |
+Constats :
+1. On perd 50 à 80 % des gens avant 2 s. Cause trouvée : le teaser du moteur Pro durait ~1,5 s (6 flashs × 7 images) en silence avant la voix (voix à 1,9 s), et sa 1re image montrait le dernier mot (« SIGNALE ») sans rapport avec le sujet.
+2. Plus c'est long, moins ça marche : 25 s > 34 s > 46 s > 67 s.
+3. Un vrai nom d'artiste dans l'accroche marche (Tiakola : meilleures vues, 21 % via la recherche). Hors musique (milliardaires) = pire score → confirme la règle « musique uniquement ».
+4. Facebook : page de 413 000 abonnés mais portée 6 000/30 j ; nos reels font 29 à 276 vues. Les profils Upload-Post « default » ET « Djos » publient sur la MÊME page Facebook (103504295105172, « Djos delas »).
+5. 100 % des vues TikTok viennent de non-abonnés : le compte n'a pas encore de communauté (182 abonnés).
+Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, voix dès 0,5 s) obligatoire ; vidéos Rythmik 25 à 35 s max ; nom d'artiste + fait choc dans la 1re seconde ; CODE NOIR raccourci (2 séquences retirées).

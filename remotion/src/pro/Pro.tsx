@@ -39,6 +39,7 @@ export type ProCfg = {
   ending: { question: string; sub: string; icons: string[] };
   cta: { label: string; site: string };
   disclaimer?: string;
+  fast?: boolean; // départ rapide (analyse 25/12 : 50 à 80 % des gens partent avant 2 s) : teaser 3 images par flash, voix dès la fin du teaser
   // voix off : fichiers public/<dir>/<id>.wav (id = hook, id de chaque séquence, ending, endcard) et leurs durées en secondes
   voice?: { dir: string; durs: Record<string, number>; words?: Record<string, VWord[]> };
 };
@@ -46,7 +47,9 @@ export type ProCfg = {
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ico = (n: string) => staticFile(`icons3d/${n}_3d.png`);
 const snd = (n: string) => staticFile(`sons/kit/${n}`);
-const TEASE = 7; // images par flash du teaser
+const TEASE_SLOW = 7; // images par flash du teaser (ancien)
+const TEASE_FAST = 3;
+const tease = (cfg: ProCfg) => (cfg.fast ? TEASE_FAST : TEASE_SLOW);
 const HOOK = 96; // question choc + cloche
 const BELL_AT = 40; // cloche, en images après le début de la question
 const ENDQ = 105; // question finale
@@ -189,6 +192,7 @@ const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = 
 
 // ---------- teaser : un flash par séquence ----------
 const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
+  const TEASE = tease(cfg);
   const i = Math.min(cfg.beats.length - 1, Math.floor(t / TEASE));
   const b = cfg.beats[i];
   const k = t - i * TEASE;
@@ -289,6 +293,7 @@ const Ending: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
 };
 
 export function makePro(cfg: ProCfg) {
+  const TEASE = tease(cfg);
   const teaserLen = cfg.beats.length * TEASE + 4;
   const vd = (id: string) => cfg.voice?.durs[id];
   const fit = (id: string, base: number, pad = 0.45) => (vd(id) ? Math.max(base, Math.round(FPS * (vd(id)! + pad))) : base);
@@ -316,7 +321,7 @@ export function makePro(cfg: ProCfg) {
 
   const musicVol = (cfg.musicVol ?? 0.55) * (cfg.voice ? 0.45 : 1);
   const voiceAt: { id: string; at: number }[] = cfg.voice
-    ? [{ id: "hook", at: teaserLen + 10 }, ...placed.map((x) => ({ id: x.b.id, at: x.from + 4 })), { id: "ending", at: endQ + 6 }, { id: "endcard", at: endCard + 8 }].filter((v) => vd(v.id))
+    ? [{ id: "hook", at: teaserLen + (cfg.fast ? 0 : 10) }, ...placed.map((x) => ({ id: x.b.id, at: x.from + 4 })), { id: "ending", at: endQ + 6 }, { id: "endcard", at: endCard + 8 }].filter((v) => vd(v.id))
     : [];
   const Component: React.FC = () => {
     const f = useCurrentFrame();
@@ -340,7 +345,7 @@ export function makePro(cfg: ProCfg) {
         <AbsoluteFill style={{ zIndex: 10 }}>
           <EndCard total={FRAMES} from={endCard} sources="" brand={cfg.brand} headline={cfg.cta.label} site={cfg.cta.site} />
         </AbsoluteFill>
-        <Html5Audio src={snd(cfg.music)} loop volume={(fr: number) => musicVol * interpolate(fr, [0, 20, teaserLen, teaserLen + 6, teaserLen + 50, FRAMES - 40, FRAMES], [0.3, 0.6, 0.6, 0.25, 1, 1, 0], clamp)} />
+        <Html5Audio src={snd(cfg.music)} loop volume={(fr: number) => musicVol * interpolate(fr, [0, Math.min(20, teaserLen - 2), teaserLen, teaserLen + 6, teaserLen + 50, FRAMES - 40, FRAMES], [0.3, 0.6, 0.6, 0.25, 1, 1, 0], clamp)} />
         {voiceAt.map((v) => (
           <Sequence key={v.id} from={v.at} durationInFrames={Math.ceil(FPS * (vd(v.id)! + 0.3))} layout="none">
             <Html5Audio src={staticFile(`${cfg.voice!.dir}/${v.id}.wav`)} volume={1} />
