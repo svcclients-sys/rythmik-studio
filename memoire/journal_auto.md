@@ -31,3 +31,12 @@ Constats :
 4. Facebook : page de 413 000 abonnés mais portée 6 000/30 j ; nos reels font 29 à 276 vues. Les profils Upload-Post « default » ET « Djos » publient sur la MÊME page Facebook (103504295105172, « Djos delas »).
 5. 100 % des vues TikTok viennent de non-abonnés : le compte n'a pas encore de communauté (182 abonnés).
 Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, voix dès 0,5 s) obligatoire ; vidéos Rythmik 25 à 35 s max ; nom d'artiste + fait choc dans la 1re seconde ; CODE NOIR raccourci (2 séquences retirées).
+
+## 25/12 soir — Analyse croisée des réseaux (demande utilisateur) + design
+**Ce qui a marché (pics)** : TikTok 2–6/12 = actu rap FR (Bigflo & Oli, MC Solaar, Laylow, Ninho) ; 6–9/12 = rumba congolaise (Ferré Gola vrai nom, Innoss'B vs Fally, agenda Fally) ; 21/12 = Tiakola. → **Artistes connus + actu chaude + Congo/France**.
+**Ce qui n'a pas marché** : sujets hors musique (milliardaires 388 vues, procrastination), vidéos > 45 s, démarrage lent (50–80 % partent avant 2 s).
+**Facebook** : 413 k abonnés mais portée 6 k/30 j ; les Reels 29–276 vues. Doublons : anciennes vidéos postées 3× (profil Djos + page) → l'algorithme pénalise. Ne jamais poster la même vidéo deux fois sur la page.
+**Instagram** : 94 % de portée hors abonnés ; public engagé = hommes 18–34 francophones (FR, CD, CM, CI, MA).
+**YouTube** : 13,5 k abonnés, vue moyenne 11 s → les 3 premières secondes décident tout.
+**Design corrigé** : logo centré en haut (y=222, 100 px), mention légale centrée, icône d'accroche 380 px, démarrage voix immédiat (fast), icônes 3D agrandies ×4 (EDSR) car sources 256 px floues, rendu CRF 16 + JPEG 100.
+**Règles ajoutées** : 1re phrase = nom d'artiste + fait choc ; 25–35 s ; 4 temps max ; priorité rap FR / rumba congolaise / afro (Nigeria) ; jamais de doublon.

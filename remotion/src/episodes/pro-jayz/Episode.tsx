@@ -13,6 +13,7 @@ import words from "./words11.json"; // horodatage mot à mot pour les sous-titre
 // - Mitch Horowitz (« Occult America ») : « a master at using subversive imagery » ; il ne le dit membre d'aucune société secrète (NPR).
 export const { Component: ProJayZ, FRAMES: PRO_JAYZ_FRAMES } = makePro({
   brand: "rythmikhits",
+  fast: true,
   palette: { bg: "#08030F", bg2: "#2A0F45", accent: "#C084FC", glow: "#FFC94D", deep: "#2B0A44" },
   music: "musique_mystere.mp3",
   musicVol: 0.5,
@@ -22,9 +23,7 @@ export const { Component: ProJayZ, FRAMES: PRO_JAYZ_FRAMES } = makePro({
     { id: "crowley", kicker: "INDICE 2 · NPR, 2009", text: "Un sweat *« Do what thou wilt »* : la devise de l'occultiste Crowley", icons: ["t-shirt", "crystal_ball", "candle"], teaser: "LE SWEAT", hit: true },
     { id: "clip", kicker: "INDICE 3", text: "Clip *On to the Next One* : crânes et cornes", icons: ["clapper_board", "skull", "film_frames"], teaser: "LE CLIP" },
     { id: "poll", text: "Et toi, tu en penses quoi ?", icons: ["thinking_face"], poll: ["RUMEUR", "RÉALITÉ"], teaser: "1 OU 2 ?" },
-    { id: "vrais", kicker: "LES FAITS", text: "Les vrais Illuminati : *Bavière, 1776*, dissous peu après", icons: ["scroll", "castle", "hourglass_done"], teaser: "1776" },
     { id: "decoded", kicker: "SA RÉPONSE", text: "Dans son livre *Decoded*, Jay-Z juge la rumeur *stupide*", icons: ["closed_book", "speech_balloon", "cross_mark"], teaser: "DECODED" },
-    { id: "horowitz", kicker: "L'AVIS D'UN AUTEUR", text: "Mitch Horowitz : *un maître des images provocantes*", icons: ["magnifying_glass_tilted_left", "eye", "film_projector"], teaser: "PROVOC" },
     { id: "verdict", kicker: "VERDICT", text: "*Zéro preuve.* Des symboles, du mystère… et du *buzz*", icons: ["balance_scale", "check_mark_button", "fire"], teaser: "VERDICT", hit: true },
   ],
   ending: { question: "Rumeur ou réalité ? *Ton avis* en commentaire", sub: "💬 Je réponds aux meilleurs", icons: ["speech_balloon", "eye"] },

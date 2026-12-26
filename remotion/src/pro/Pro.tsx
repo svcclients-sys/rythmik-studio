@@ -222,7 +222,7 @@ const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len 
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
       <AbsoluteFill style={{ perspective: 1400 }}>
-        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 320, top: 270, width: 440, height: 440, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 350, top: 340, width: 380, height: 380, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 90, right: 90, top: 760, textAlign: "center" }}>
         <div style={{ transform: `scale(${2.2 - 1.2 * slam})`, opacity: Math.min(1, slam * 2) }}>
@@ -336,10 +336,10 @@ export function makePro(cfg: ProCfg) {
           <Captions ws={cfg.voice.words[cur.b.id]} t={f - cur.from - 4} accent={cfg.palette.accent} keys={(cur.b.text.match(/\*[^*]+\*/g) ?? []).join(" ").replace(/\*/g, "").split(/\s+/).map((x) => x.toLowerCase().replace(/[^a-z0-9à-ÿ%€$]/g, ""))} />
         )}
         {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
-        {/* logo discret */}
-        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: 60, top: 220, height: cfg.brand === "googjet" ? 46 : 86, opacity: 0.85 }} />
+        {/* logo centré en haut (demande utilisateur 25/12) */}
+        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: "50%", top: 206, transform: "translateX(-50%)", height: cfg.brand === "googjet" ? 62 : 100, opacity: 0.95 }} />
         {cfg.disclaimer && f >= teaserLen + hookLen && f < endCard && (
-          <div style={{ position: "absolute", left: 260, right: 130, top: 236, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
+          <div style={{ position: "absolute", left: 130, right: 130, top: 314, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
         )}
         <Finish />
         <AbsoluteFill style={{ zIndex: 10 }}>

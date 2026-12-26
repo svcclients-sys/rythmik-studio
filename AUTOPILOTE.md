@@ -94,3 +94,9 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 
 ## Arrêter le pilote
 L'utilisateur peut dire « stop » dans la conversation, ou créer `memoire/pause.md` contenant « PAUSE ».
+
+### Leçons analyse 25/12 (toutes plateformes)
+- Pics = artistes connus + actu chaude : rap FR (Ninho, Laylow, Bigflo & Oli, MC Solaar, Tiakola) et rumba congolaise (Fally, Ferré Gola, Innoss'B).
+- Cible engagée : hommes 18–34 francophones (FR, RDC, Cameroun, Côte d'Ivoire, Maroc).
+- Jamais deux fois la même vidéo sur la page Facebook (doublons Djos + page = pénalité).
+- Rendu : `--crf=16 --jpeg-quality=100`, icônes 3D en haute définition (public/icons3d agrandies ×4, originaux dans icons3d_lr).
