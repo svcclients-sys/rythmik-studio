@@ -54,3 +54,20 @@ Avant chaque publication : `python3 outils/verif_cadrage.py out/<video>.mp4`. Se
 - Look pro : `python3 outils/portrait_pro.py` (recadrage, agrandissement IA ×4, détourage BiRefNet, fond studio aux couleurs de la vidéo, fondu bas). Si la photo de scène est déjà belle, simple recadrage.
 - Dans la vidéo : champ `photos` (accroche ou séquence) du moteur Pro ; crédit court affiché sur la photo + crédit complet en 1er commentaire.
 - Le « moment exact » d'un sujet (sweat, clip, interview) n'est montré en photo que s'il existe une photo libre de ce moment ; sinon icône 3D.
+
+## Styles visuels variés — GOOGJET UNIQUEMENT (demande utilisateur 26/12, précisée : « seulement sur les publications de voyage »)
+- Rythmik Hits garde son style néon et ses photos en carte (le moteur force `neon` pour Rythmik).
+- Chaque vidéo Pro choisit un habillage avec `look:` dans son Episode.tsx :
+  - `neon` : 3D sombre, néon, sol en perspective (style historique) ;
+  - `papier` : magazine crème, titres serif (Playfair Display), mots-clés surlignés, photo en bandeau déchiré ;
+  - `pop` : aplat de couleur rayé, typo affiche (Anton) contour noir, ombres dures, photo en bandeau biseauté ;
+  - `cinema` : noir cinéma, bandes noires, typo étroite (Bebas Neue), photo plein cadre.
+- **Googjet : jamais le même habillage deux vidéos de suite.** Ordre conseillé : cinema → papier → pop → neon.
+- Choisir selon le sujet : enquête / rumeur → papier ; actu rap, sortie, fuite → cinema ; astuce, voyage, liste → pop.
+- Polices : public/fonts (licence SIL OFL, gratuites).
+
+## Cadrage des photos (demande utilisateur 26/12 : « photo trop petite, cadrage professionnel »)
+- Googjet : les photos s'affichent en GRAND : plein cadre (neon, cinema) ou bandeau pleine largeur (papier, pop). Plus de petite carte.
+- `focus: "x% y%"` = position MESURÉE du centre du visage dans la photo (grille ou détection OpenCV), jamais devinée.
+- Le moteur place le visage sous le logo et au-dessus du texte, centré horizontalement, en cadrage tête et épaules.
+- Vérifier une image fixe de l'accroche ET de chaque séquence avec photo : visage entier, pas caché par le logo, la mention ou le texte.

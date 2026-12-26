@@ -60,3 +60,11 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Passage « bagage en retard » : tapis vide à l'aéroport d'Helsinki (photo AleWi, 25/12/2023, CC BY-SA 4.0).
 - Moteur : quand une vidéo affiche la mention « Publicité · liens affiliés », la carte photo descend pour ne plus la chevaucher.
 - Reprogrammé au profil @Rythmik : 17h (IG+FB+YT) et 19h (TikTok), crédit photo ajouté au 1er commentaire. Anciennes versions annulées.
+
+## 26/12 (6h) — Nouveaux styles visuels (Googjet uniquement)
+- 4 habillages dans le moteur Pro : neon, papier, pop, cinema (polices libres OFL dans public/fonts).
+- Précision de l'utilisateur : les nouveaux styles sont SEULEMENT pour Googjet. Rythmik Hits garde le néon et les photos en carte (forcé dans le moteur). CODE NOIR et Jay-Z restent comme programmés.
+- L'utilisateur trouve le nouveau visuel réussi et demande de le développer : fond qui change de couleur à chaque séquence, balayage de couleur entre les séquences, icône principale sur disque autocollant.
+- Googjet photos en GRAND (plein cadre ou bandeau), visage mesuré et placé sous le logo.
+- Googjet valise refaite en style « pop », reprogrammée à 17h (IG+FB+YT) et 19h (TikTok) ; anciennes versions annulées.
+- verif_cadrage signale les bords quand une photo remplit l'écran : c'est normal, les textes restent dans la zone sûre.

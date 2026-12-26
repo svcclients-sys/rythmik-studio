@@ -57,7 +57,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 3. **Voix** : ElevenLabs, flow DBEqbyLqN97Kfs3IhKAX, voix oS9I1bxYosspiVgAAHde, modèle eleven_v4, 1 prise par ligne, plus une ligne `endcard` : « Playlist dispo en bio. Abonne-toi sur YouTube, et rendez-vous sur www.rythmikhits.com. » (Googjet : www.googjet.com). Toujours « Googjet », jamais « Google jet ».
 4. **Traitement** : chaîne ffmpeg de MEMOIRE.md (×1,25), horodatage mot à mot `(t − début) / 1,25`.
 5. **Contrôle voix** : Whisper small (fr) sur chaque ligne avec 200 ms de silence ajouté. Mot douteux → Whisper medium. Mot mal prononcé → réécrire la phrase autrement et régénérer (maximum 2 essais, sinon reformuler sans ce mot).
-6. **Épisode** : `remotion/src/episodes/auto-AAAAMMJJ-<slug>/` sur le modèle de `pro-jayz`, enregistré dans `src/Root.tsx`. Icônes 3D + **vraies photos libres de l'artiste** quand elles existent (voir « Photos réelles » dans REGLES_PRODUCTION.md).
+6. **Épisode** : `remotion/src/episodes/auto-AAAAMMJJ-<slug>/` sur le modèle de `pro-jayz`, enregistré dans `src/Root.tsx`. Icônes 3D + **vraies photos libres de l'artiste** quand elles existent (voir « Photos réelles » et « Cadrage des photos » dans REGLES_PRODUCTION.md). Googjet seulement : choisir un `look` différent de la vidéo Googjet précédente (Rythmik reste en néon) (voir « Styles visuels variés »).
 7. **Rendu** : `npx remotion render src/index.ts <Id> out/<slug>.mp4 --concurrency=4 --crf=20 --log=error`.
 8. **Contrôle image** : planche contact 16 images avec les lignes de zone sûre (220 px, 1480 px, 960 px). Rien ne dépasse, aucun « ? » seul en début de ligne. Sinon corriger et refaire le rendu.
 

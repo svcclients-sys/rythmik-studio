@@ -11,7 +11,7 @@ export const { Component: AutoCodeNoir, FRAMES: AUTO_CODENOIR_FRAMES } = makePro
   palette: { bg: "#050608", bg2: "#1A1F2B", accent: "#FF4D4D", glow: "#FFC94D", deep: "#2A0A0A" },
   music: "musique_trap.mp3",
   musicVol: 0.45,
-  hook: { top: "L'album de Gazo et Freeze Corleone", accent: "a fuité avant sa sortie !", icon: "warning", photos: [{ src: "photos/gazo-2023.jpg", credit: "Photo : Selbymay · CC BY-SA 4.0 (recadrée)", focus: "50% 12%" }] },
+  hook: { top: "L'album de Gazo et Freeze Corleone", accent: "a fuité avant sa sortie !", icon: "warning", photos: [{ src: "photos/gazo-2023.jpg", credit: "Photo : Selbymay · CC BY-SA 4.0 (recadrée)", focus: "30% 30%" }] },
   beats: [
     { id: "annonce", kicker: "LA SORTIE", text: "*CODE NOIR*, leur album commun, annoncé pour le *25 décembre*", icons: ["optical_disk", "calendar", "studio_microphone"], teaser: "CODE NOIR" },
     { id: "fuite", kicker: "SELON RAP2FRANCE", text: "Des morceaux circulent sur X dès le *lundi 21*", icons: ["mobile_phone", "police_car_light", "broken_chain"], teaser: "LA FUITE", hit: true },
