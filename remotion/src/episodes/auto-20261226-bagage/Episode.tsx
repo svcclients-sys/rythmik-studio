@@ -12,7 +12,7 @@ export const { Component: AutoBagage, FRAMES: AUTO_BAGAGE_FRAMES } = makePro({
   palette: { bg: "#06141F", bg2: "#0E4A5C", accent: "#20C4B8", glow: "#FFB547", deep: "#002A33" },
   music: "musique_voyage.mp3",
   musicVol: 0.5,
-  hook: { top: "Ta valise arrive abîmée ?", accent: "7 jours, pas un de plus !", icon: "luggage", photos: [{ src: "photos/valise-dechiree-2013.jpg", credit: "Photo : formulanone · CC BY-SA 2.0", focus: "57% 42%" }, { src: "photos/tapis-madrid-2026.jpg", credit: "Photo : Draceane · CC BY-SA 4.0" }] },
+  hook: { top: "Ta valise arrive abîmée ?", accent: "7 jours, pas un de plus !", icon: "luggage", photos: [{ src: "photos/valise-dechiree-2013.jpg", credit: "Photo : formulanone · CC BY-SA 2.0", focus: "54% 62%", fit: "contain", ar: 0.667 }, { src: "photos/tapis-madrid-2026.jpg", credit: "Photo : Draceane · CC BY-SA 4.0" }] },
   beats: [
     { id: "regle", kicker: "🌍 CONVENTION DE MONTRÉAL", text: "Des *délais* pour réclamer à la compagnie", icons: ["balance_scale", "airplane", "scroll"], teaser: "LA RÈGLE" },
     { id: "abime", kicker: "BAGAGE ABÎMÉ", text: "Réclamation *écrite* sous *7 jours*", icons: ["luggage", "memo", "spiral_calendar"], teaser: "7 JOURS", hit: true },

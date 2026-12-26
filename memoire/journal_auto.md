@@ -75,3 +75,9 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Photo du guichet bagages de Toronto écartée : visages d'employés et de passagers, logos de compagnies.
 - Moteur : plus de zoom permanent ni de secousse sur les photos Googjet ; grain réduit. Chaque photo donne 2 ou 3 plans (large qui avance, gros plan, panoramique) avec un mouvement adouci, reliés par un balayage rapide avec flou de mouvement et un petit éclair.
 - Valise reprogrammée sur @Rythmik : IG+FB+YT à 17h (e752fdc3…), TikTok à 19h (1c0f31f9…). Anciennes versions annulées.
+
+## 26/12 (7h40) — Photo valise mal placée (retour utilisateur)
+- Problème : photo trop recadrée (on ne voyait que du tissu noir, la déchirure était cachée sous le logo).
+- Correction : nouveau mode photo « contain » dans le moteur (photo entière, fond flou de la même photo), focus mesuré sur la déchirure (54 % 62 %), puis gros plan sur la déchirure. Étiquette floutée avec un masque adouci.
+- Règle : une photo d'OBJET doit rester reconnaissable sur le premier plan ; ne jamais recadrer au point de perdre l'objet ; le détail important doit être sous le logo.
+- Reprogrammé sur @Rythmik : IG+FB+YT à 17h (c9b23b7b…), TikTok à 19h (c690c32f…). Anciennes versions annulées.

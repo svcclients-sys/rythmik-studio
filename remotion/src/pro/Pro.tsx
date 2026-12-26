@@ -29,7 +29,7 @@ export type ProBeat = {
 
 // Vraie photo LIBRE DE DROITS (outils/photo_libre.py : CC0, CC BY, CC BY-SA uniquement), dans public/photos.
 // Le crédit s'affiche en petit sur la photo ET va en 1er commentaire. Jamais d'enfants, de paparazzi ni de vie privée.
-export type Photo = { src: string; credit: string; focus?: string /* object-position, ex. "50% 25%" */ };
+export type Photo = { src: string; credit: string; focus?: string /* object-position, ex. "50% 25%" */; fit?: "contain"; ar?: number /* largeur/hauteur, pour fit contain */ };
 
 // Habillage visuel (demande utilisateur 26/12 : « que les vidéos se ressemblent moins »).
 // neon = 3D sombre néon (historique) · papier = magazine crème, titres serif · pop = aplat de couleur, typo affiche
@@ -320,8 +320,8 @@ const shotList = (photos: Photo[]): Shot[] => {
   const list: Shot[] = [];
   photos.forEach((ph, i) => {
     list.push({ ph, s0: 1.0, s1: 1.14, x0: 0, x1: 0, y0: 0, y1: 0 }); // large, avance
-    list.push({ ph, s0: 1.48, s1: 1.36, x0: 0, x1: 0, y0: 0, y1: 0 }); // gros plan, recule
-    if (photos.length === 1 || i === photos.length - 1) list.push({ ph, s0: 1.28, s1: 1.28, x0: 70, x1: -70, y0: 0, y1: -20 }); // panoramique
+    list.push(ph.fit === "contain" ? { ph, s0: 1.9, s1: 1.75, x0: 0, x1: 0, y0: 0, y1: 0 } : { ph, s0: 1.48, s1: 1.36, x0: 0, x1: 0, y0: 0, y1: 0 }); // gros plan, recule
+    if ((photos.length === 1 || i === photos.length - 1) && ph.fit !== "contain") list.push({ ph, s0: 1.28, s1: 1.28, x0: 70, x1: -70, y0: 0, y1: -20 }); // panoramique
   });
   return list;
 };
@@ -341,6 +341,20 @@ const PhotoStage: React.FC<{ photos: Photo[]; t: number; len?: number; look: Loo
     const sc = sh.s0 + (sh.s1 - sh.s0) * e;
     const tx = sh.x0 + (sh.x1 - sh.x0) * e + dx;
     const ty = sh.y0 + (sh.y1 - sh.y0) * e;
+    if (sh.ph.fit === "contain") {
+      // photo entière (objet reconnaissable), fond flou de la même photo sur les côtés
+      const [fxs, fys] = (sh.ph.focus ?? "50% 50%").split(" ").map((v) => parseFloat(v) / 100);
+      const dh = regionH, dw = Math.min(1080, dh * (sh.ph.ar ?? 0.667));
+      const ox = 540 + (fxs - 0.5) * dw, oy = fys * dh;
+      return (
+        <AbsoluteFill style={{ transform: `translate3d(${dx.toFixed(2)}px,0,0)`, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
+          <Img src={staticFile(sh.ph.src)} style={{ position: "absolute", inset: -80, width: 1240, height: regionH + 160, objectFit: "cover", filter: "blur(40px) brightness(0.5)" }} />
+          <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: dh, transformOrigin: `${ox}px ${oy}px`, transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})` }}>
+            <Img src={staticFile(sh.ph.src)} style={{ position: "absolute", left: 540 - dw / 2, top: 0, width: dw, height: dh, objectFit: "cover", boxShadow: "0 0 60px rgba(0,0,0,0.7)" }} />
+          </div>
+        </AbsoluteFill>
+      );
+    }
     return (
       <Img src={staticFile(sh.ph.src)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: regionH, objectFit: "cover", objectPosition: sh.ph.focus ?? "50% 40%", transformOrigin: sh.ph.focus ?? "50% 40%", transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`, filter: `${look === "cinema" ? "contrast(1.12) saturate(0.85)" : "contrast(1.06) saturate(1.1)"}${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}`, willChange: "transform" }} />
     );
