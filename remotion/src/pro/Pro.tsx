@@ -195,7 +195,9 @@ const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = 
           })}
         </AbsoluteFill>
       </AbsoluteFill>
-      {b.photos && <PhotoGroup photos={b.photos} t={t} accent={p.accent} top={430} one={[430, 500]} two={[340, 440]} />}
+      {b.photos && (cfg.disclaimer
+        ? <PhotoGroup photos={b.photos} t={t} accent={p.accent} top={468} one={[400, 468]} two={[320, 410]} />
+        : <PhotoGroup photos={b.photos} t={t} accent={p.accent} top={430} one={[430, 500]} two={[340, 440]} />)}
       <div style={{ position: "absolute", left: 130, right: 130, top: 960, textAlign: "center" }}>
         {b.kicker && (
           <div style={{ display: "inline-block", marginBottom: 22, fontFamily: FONT, fontWeight: 900, fontSize: 38, letterSpacing: 4, color: "#111", background: p.accent, padding: "8px 26px", borderRadius: 10, transform: `scale(${spring({ frame: t, fps: FPS, config: { damping: 14 } })})`, boxShadow: `0 0 30px ${p.accent}88` }}>{b.kicker}</div>

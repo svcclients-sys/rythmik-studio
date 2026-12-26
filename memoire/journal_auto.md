@@ -54,3 +54,9 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Jay-Z : photo du Sénat de New York (19/05/2025, CC BY 2.0), détourée sur fond studio violet (outils/portrait_pro.py). Refusée : la version « (cropped) », licence contestée, en cours de suppression.
 - Les moments précis (sweat, clip) sont protégés par le droit d'auteur : aucune photo libre, on garde les icônes 3D.
 - Vidéos refaites, reprogrammées aux mêmes heures, crédit photo ajouté au 1er commentaire. Anciennes versions annulées.
+
+## 26/12 (5h) — Vraies photos dans Googjet valise
+- Accroche : tapis à bagages de l'aéroport de Madrid-Barajas (photo Draceane, 10/08/2026, CC BY-SA 4.0). Recadrée sur la valise, sans visage de passager.
+- Passage « bagage en retard » : tapis vide à l'aéroport d'Helsinki (photo AleWi, 25/12/2023, CC BY-SA 4.0).
+- Moteur : quand une vidéo affiche la mention « Publicité · liens affiliés », la carte photo descend pour ne plus la chevaucher.
+- Reprogrammé au profil @Rythmik : 17h (IG+FB+YT) et 19h (TikTok), crédit photo ajouté au 1er commentaire. Anciennes versions annulées.
