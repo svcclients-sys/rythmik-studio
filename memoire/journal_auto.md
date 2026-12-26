@@ -68,3 +68,10 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Googjet photos en GRAND (plein cadre ou bandeau), visage mesuré et placé sous le logo.
 - Googjet valise refaite en style « pop », reprogrammée à 17h (IG+FB+YT) et 19h (TikTok) ; anciennes versions annulées.
 - verif_cadrage signale les bords quand une photo remplit l'écran : c'est normal, les textes restent dans la zone sûre.
+
+## 26/12 (7h) — Googjet : image stable, plus nette, changements de plan
+- Retours de l'utilisateur : « l'image fuit, pas stable, qualité pas améliorée » puis « change de plan et d'angle, mouvement fluide, action intense ».
+- Photos refaites depuis les originaux en haute définition (Madrid 4080 px, Helsinki 1920 px). Nouvelle photo : valise déchirée (formulanone, CC BY-SA 2.0), recadrée sans étiquette.
+- Photo du guichet bagages de Toronto écartée : visages d'employés et de passagers, logos de compagnies.
+- Moteur : plus de zoom permanent ni de secousse sur les photos Googjet ; grain réduit. Chaque photo donne 2 ou 3 plans (large qui avance, gros plan, panoramique) avec un mouvement adouci, reliés par un balayage rapide avec flou de mouvement et un petit éclair.
+- Valise reprogrammée sur @Rythmik : IG+FB+YT à 17h (e752fdc3…), TikTok à 19h (1c0f31f9…). Anciennes versions annulées.

@@ -156,7 +156,7 @@ const PopBackdrop: React.FC<{ p: ProCfg["palette"]; v?: number }> = ({ p, v = 0 
   const [c1, c2] = pairs[((v % 3) + 3) % 3];
   return (
     <AbsoluteFill style={{ background: `linear-gradient(165deg, ${c1} 0%, ${c2} 100%)`, overflow: "hidden" }}>
-      <AbsoluteFill style={{ backgroundImage: `repeating-linear-gradient(135deg, rgba(0,0,0,0.09) 0 38px, transparent 38px 92px)`, backgroundPosition: `${(f * 2) % 130}px 0` }} />
+      <AbsoluteFill style={{ backgroundImage: `repeating-linear-gradient(135deg, rgba(0,0,0,0.09) 0 38px, transparent 38px 92px)`, backgroundPosition: `${((f * 0.6) % 130).toFixed(1)}px 0` }} />
       <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(0,0,0,0.22) 2.2px, transparent 2.6px)", backgroundSize: "22px 22px", maskImage: "linear-gradient(180deg, transparent 45%, black 100%)", WebkitMaskImage: "linear-gradient(180deg, transparent 45%, black 100%)" }} />
     </AbsoluteFill>
   );
@@ -203,7 +203,7 @@ const Finish: React.FC<{ look: Look }> = ({ look }) => {
   const f = useCurrentFrame();
   return (
     <>
-      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("fx/grain.png")})`, backgroundPosition: `${random(`g${f}`) * 512}px ${random(`h${f}`) * 512}px`, opacity: look === "papier" ? 0.35 : look === "cinema" ? 0.6 : 0.5, mixBlendMode: look === "papier" ? "multiply" : "overlay", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("fx/grain.png")})`, backgroundPosition: `${random(`g${f}`) * 512}px ${random(`h${f}`) * 512}px`, opacity: look === "papier" ? 0.18 : look === "pop" ? 0.12 : look === "cinema" ? 0.3 : 0.5, mixBlendMode: look === "papier" ? "multiply" : "overlay", pointerEvents: "none" }} />
       <AbsoluteFill style={{ boxShadow: look === "papier" ? "inset 0 0 220px rgba(90,60,20,0.22)" : look === "pop" ? "inset 0 0 200px rgba(0,0,0,0.3)" : "inset 0 0 260px rgba(0,0,0,0.75)", pointerEvents: "none" }} />
       {look === "cinema" && (
         <>
@@ -312,50 +312,74 @@ const torn = (() => {
   for (let i = 0; i <= 40; i++) pts.push(`${100 - i * 2.5}% ${(95.5 + random(`torn${i}`) * 4.5).toFixed(2)}%`);
   return `polygon(${pts.join(", ")})`;
 })();
-const PhotoStage: React.FC<{ photos: Photo[]; t: number; look: Look; p: ProCfg["palette"]; targetY?: number; bandH?: number; creditTop?: number }> = ({ photos, t, look, p, targetY = 700, bandH = 930, creditTop = 905 }) => {
-  const mode = theme(look).photo;
-  const k = spring({ frame: t, fps: FPS, config: look === "pop" ? { damping: 10, mass: 0.6 } : { damping: 16, mass: 0.9 } });
-  const zoom = 1 + Math.min(0.09, Math.max(0, t) * 0.0012);
-  const n = Math.min(2, photos.length);
-  const regionH = mode === "band" ? bandH : 1920;
-  const regions = photos.slice(0, n).map((ph, i) => {
-    const w = n === 1 ? 1080 : 536;
-    const x = n === 1 ? 0 : i * 544;
-    // largeur choisie pour pouvoir centrer le visage horizontalement (limitée pour garder du contexte)
-    const fx = focusX(ph);
-    const need = Math.max(w + 100, (w / 2) / Math.max(0.05, fx), (w / 2) / Math.max(0.05, 1 - fx));
-    const Wd = Math.min(need, w * 1.22) * zoom;
-    const Hd = Wd * 1.25;
-    const top = targetY - focusY(ph) * Hd;
-    const left = w / 2 - fx * Wd;
-    const sideFade = left > 0 || left + Wd < w;
-    const masks = [top > 0 ? "linear-gradient(180deg, transparent 0px, black 160px)" : "", sideFade ? "linear-gradient(90deg, transparent 0px, black 150px, black calc(100% - 150px), transparent 100%)" : ""].filter(Boolean);
-    return (
-      <div key={i} style={{ position: "absolute", left: x, top: 0, width: w, height: regionH, overflow: "hidden", background: "#000" }}>
-        <Img src={staticFile(ph.src)} style={{ position: "absolute", inset: -60, width: w + 120, height: regionH + 120, objectFit: "cover", filter: "blur(34px) brightness(0.55) saturate(1.2)" }} />
-        <Img src={staticFile(ph.src)} style={{ position: "absolute", left, top, width: Wd, height: Hd, objectFit: "cover", filter: look === "cinema" ? "contrast(1.12) saturate(0.85)" : "contrast(1.06) saturate(1.1)", maskImage: masks.length ? masks.join(", ") : undefined, WebkitMaskImage: masks.length ? masks.join(", ") : undefined, maskComposite: "intersect", WebkitMaskComposite: "source-in" } as React.CSSProperties} />
-      </div>
-    );
+// Plans successifs sur les photos (retour 26/12 : « change de plan et d'angle, mouvement fluide, action intense »).
+// Chaque photo donne 2-3 plans : large qui avance, gros plan sur le point d'intérêt, panoramique.
+// Mouvements continus et adoucis (pas de tremblement), changement de plan par balayage rapide + flou de mouvement.
+type Shot = { ph: Photo; s0: number; s1: number; x0: number; x1: number; y0: number; y1: number };
+const shotList = (photos: Photo[]): Shot[] => {
+  const list: Shot[] = [];
+  photos.forEach((ph, i) => {
+    list.push({ ph, s0: 1.0, s1: 1.14, x0: 0, x1: 0, y0: 0, y1: 0 }); // large, avance
+    list.push({ ph, s0: 1.48, s1: 1.36, x0: 0, x1: 0, y0: 0, y1: 0 }); // gros plan, recule
+    if (photos.length === 1 || i === photos.length - 1) list.push({ ph, s0: 1.28, s1: 1.28, x0: 70, x1: -70, y0: 0, y1: -20 }); // panoramique
   });
-  const credit = photos.slice(0, n).map((ph) => ph.credit).join("  ·  ");
+  return list;
+};
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+const PhotoStage: React.FC<{ photos: Photo[]; t: number; len?: number; look: Look; p: ProCfg["palette"]; targetY?: number; bandH?: number; creditTop?: number }> = ({ photos, t, len = 90, look, p, bandH = 930, creditTop = 905 }) => {
+  const mode = theme(look).photo;
+  const k = spring({ frame: t, fps: FPS, config: { damping: 200, mass: 0.8 }, durationInFrames: 10 });
+  const regionH = mode === "band" ? bandH : 1920;
+  const shots = shotList(photos.slice(0, 3));
+  const per = Math.max(22, len / shots.length);
+  const idx = Math.min(shots.length - 1, Math.floor(t / per));
+  const lt = t - idx * per;
+  const W = 6; // images de transition
+  const renderShot = (sh: Shot, u: number, dx: number, blur: number) => {
+    const e = ease(Math.min(1, Math.max(0, u)));
+    const sc = sh.s0 + (sh.s1 - sh.s0) * e;
+    const tx = sh.x0 + (sh.x1 - sh.x0) * e + dx;
+    const ty = sh.y0 + (sh.y1 - sh.y0) * e;
+    return (
+      <Img src={staticFile(sh.ph.src)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: regionH, objectFit: "cover", objectPosition: sh.ph.focus ?? "50% 40%", transformOrigin: sh.ph.focus ?? "50% 40%", transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`, filter: `${look === "cinema" ? "contrast(1.12) saturate(0.85)" : "contrast(1.06) saturate(1.1)"}${blur > 0.3 ? ` blur(${blur.toFixed(1)}px)` : ""}`, willChange: "transform" }} />
+    );
+  };
+  // balayage : le plan sortant file à gauche, le suivant arrive de la droite
+  const inT = idx > 0 && lt < W ? lt / W : 1;
+  const layers: React.ReactNode[] = [];
+  if (inT < 1) {
+    const prev = shots[idx - 1];
+    const q = ease(inT);
+    layers.push(<React.Fragment key="o">{renderShot(prev, 1, -q * 1080, 14 * Math.sin(Math.PI * q))}</React.Fragment>);
+    layers.push(<React.Fragment key="i">{renderShot(shots[idx], lt / per, (1 - q) * 1080, 14 * Math.sin(Math.PI * q))}</React.Fragment>);
+  } else layers.push(<React.Fragment key="c">{renderShot(shots[idx], lt / per, 0, 0)}</React.Fragment>);
+  const flash = idx > 0 ? Math.max(0, 1 - Math.abs(lt - W) / 4) * 0.35 : 0;
+  const credit = Array.from(new Set(photos.slice(0, 3).map((ph) => ph.credit))).join("  ·  ");
+  const frame = (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: regionH, overflow: "hidden", background: "#000" }}>
+      {layers}
+      {flash > 0 && <AbsoluteFill style={{ background: "#fff", opacity: flash }} />}
+    </div>
+  );
   if (mode === "full") {
     const fade = look === "cinema" ? "#060708" : p.bg;
     return (
-      <AbsoluteFill style={{ opacity: Math.min(1, k * 1.3), transform: `scale(${1.1 - 0.1 * k})` }}>
-        {regions}
+      <AbsoluteFill style={{ opacity: Math.min(1, k * 1.3) }}>
+        {frame}
         <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.6) 0px, transparent 330px, transparent 760px, ${fade}E6 1060px, ${fade}F2 1920px)` }} />
         {look === "neon" && <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, transparent 45%, ${p.accent}33 100%)` }} />}
         <div style={{ position: "absolute", left: 130, right: 130, top: creditTop, textAlign: "center", fontFamily: FONT, fontWeight: 600, fontSize: 17, color: "rgba(255,255,255,0.75)", textShadow: "0 1px 4px #000" }}>{credit}</div>
       </AbsoluteFill>
     );
   }
-  const drop = look === "papier" ? interpolate(k, [0, 1], [-140, 0]) : 0;
+  const drop = interpolate(k, [0, 1], [look === "papier" ? -140 : -60, 0]);
   const clip = look === "papier" ? torn : "polygon(0 0, 100% 0, 100% 90%, 0 100%)";
   return (
-    <AbsoluteFill style={{ opacity: Math.min(1, k * 1.4), transform: `translateY(${drop}px) scale(${look === "pop" ? 0.85 + 0.15 * k : 1})`, transformOrigin: "50% 0%" }}>
+    <AbsoluteFill style={{ opacity: Math.min(1, k * 1.4), transform: `translateY(${Math.round(drop)}px)` }}>
       {look === "pop" && <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: regionH + 22, background: INK, clipPath: "polygon(0 0, 100% 0, 100% 91%, 0 100%)" }} />}
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: regionH, clipPath: clip, filter: look === "papier" ? "drop-shadow(0 14px 18px rgba(60,40,20,0.35))" : undefined }}>
-        {regions}
+        {frame}
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0px, transparent 330px)" }} />
         <div style={{ position: "absolute", left: 130, right: 130, bottom: look === "papier" ? 52 : 110, textAlign: "center", fontFamily: FONT, fontWeight: 600, fontSize: 17, color: "rgba(255,255,255,0.85)", textShadow: "0 1px 4px #000" }}>{credit}</div>
       </div>
@@ -376,7 +400,8 @@ const pollStyle = (look: Look, p: ProCfg["palette"], i: number): React.CSSProper
   : look === "cinema" ? { fontFamily: "'Bebas Neue', sans-serif", fontSize: 62, letterSpacing: 3, color: "#fff", background: i === 0 ? p.glow + "33" : "transparent", border: `2px solid ${i === 0 ? p.glow : "rgba(255,255,255,0.5)"}`, borderRadius: 4, padding: "10px 34px" }
   : { fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "white", background: i === 0 ? p.accent + "dd" : "rgba(255,255,255,0.14)", border: `4px solid ${i === 0 ? p.accent : "rgba(255,255,255,0.6)"}`, borderRadius: 26, padding: "20px 30px", boxShadow: `0 12px 0 rgba(0,0,0,0.45), 0 0 34px ${i === 0 ? p.accent + "88" : "rgba(255,255,255,0.15)"}` };
 
-const outStyle = (look: Look, out: number, sx = 0, sy = 0): React.CSSProperties =>
+const outStyle = (look: Look, out: number, sx = 0, sy = 0, still = false): React.CSSProperties =>
+  still ? { transform: `translate(${sx}px, ${sy}px)`, opacity: 1 - out * 0.3 } :
   look === "papier" ? { transform: `translate(${sx - out * 1150}px, ${sy}px) rotate(${-out * 4}deg)` }
   : look === "pop" ? { transform: `translate(${sx}px, ${sy}px) scale(${1 - out * 0.9}) rotate(${out * 20}deg)`, opacity: 1 - out * 0.6 }
   : look === "cinema" ? { transform: `translate(${sx}px, ${sy}px) scale(${1 + out * 0.06})`, opacity: 1 - out }
@@ -387,14 +412,14 @@ const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = 
   const look = cfg.look ?? "neon";
   const th = theme(look);
   const out = interpolate(t, [len - 9, len], [0, 1], clamp); // traversée vers la caméra en sortie
-  const shake = b.hit ? Math.exp(-t / 5) * 18 : 0;
+  const shake = b.hit && !(b.photos && cfg.brand === "googjet") ? Math.exp(-t / 5) * 18 : 0;
   const sx = shake * Math.sin(t * 2.3);
   const sy = shake * Math.cos(t * 2.9);
   const camY = Math.sin(t / 50) * 6;
   const camX = 4 + Math.cos(t / 60) * 3;
   return (
-    <AbsoluteFill style={outStyle(look, out, sx, sy)}>
-      {b.photos && cfg.brand === "googjet" && <PhotoStage photos={b.photos} t={t} look={look} p={p} />}
+    <AbsoluteFill style={outStyle(look, out, sx, sy, !!b.photos && cfg.brand === "googjet" && look !== "neon")}>
+      {b.photos && cfg.brand === "googjet" && <PhotoStage photos={b.photos} t={t} len={len} look={look} p={p} />}
       <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: "50% 40%" }}>
         <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `rotateX(${camX}deg) rotateY(${camY}deg)` }}>
           {!b.photos && b.icons.slice(0, ICON_SLOTS.length).map((n, i) => {
@@ -473,14 +498,14 @@ const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len 
   const ph = !!cfg.hook.photos && big;
   const slam = spring({ frame: t, fps: FPS, config: { damping: 9, mass: 0.7 } });
   const slam2 = spring({ frame: t - 8, fps: FPS, config: { damping: 9, mass: 0.7 } });
-  const shake = Math.exp(-t / 6) * 22;
+  const shake = cfg.hook.photos && cfg.brand === "googjet" ? 0 : Math.exp(-t / 6) * 22;
   const bt = t - BELL_AT;
   const bell = spring({ frame: bt, fps: FPS, config: { damping: 10, mass: 0.5 } });
   const swing = bt > 0 ? 26 * Math.sin(bt / 2.2) * Math.exp(-bt / 16) : 0;
   const out = interpolate(t, [len - 8, len], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
-      {cfg.hook.photos && big && <PhotoStage photos={cfg.hook.photos} t={t} look={look} p={p} targetY={640} bandH={880} creditTop={838} />}
+      {cfg.hook.photos && big && <PhotoStage photos={cfg.hook.photos} t={t} len={len} look={look} p={p} targetY={640} bandH={880} creditTop={838} />}
       <AbsoluteFill style={{ perspective: 1400 }}>
         {cfg.hook.photos ? (big ? null : <PhotoGroup photos={cfg.hook.photos} t={t} accent={p.accent} top={428} one={[300, 320]} two={[262, 318]} />) : (
           <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 380, top: 440, width: 320, height: 320, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
