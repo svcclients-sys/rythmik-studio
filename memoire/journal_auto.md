@@ -81,3 +81,14 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Correction : nouveau mode photo « contain » dans le moteur (photo entière, fond flou de la même photo), focus mesuré sur la déchirure (54 % 62 %), puis gros plan sur la déchirure. Étiquette floutée avec un masque adouci.
 - Règle : une photo d'OBJET doit rester reconnaissable sur le premier plan ; ne jamais recadrer au point de perdre l'objet ; le détail important doit être sous le logo.
 - Reprogrammé sur @Rythmik : IG+FB+YT à 17h (c9b23b7b…), TikTok à 19h (c690c32f…). Anciennes versions annulées.
+
+## 26/12 (10h50) — Passage quotidien du pilote (samedi)
+- Pause : non. Créneaux du jour déjà pleins → **aucune nouvelle vidéo créée** (règle : 2 vidéos/jour/profil max).
+  - Rythmik Hits : CODE NOIR (12h30/13h/13h30) + « 1 million de vues… 0 € » (18h/20h/21h). Post photo Asake IG 15h.
+  - Googjet : « Barcelone : 4 expériences » publiée à 5h sur 6 réseaux (IG, FB, TikTok, X, Pinterest, YouTube) par une autre session/automatisation, + valise (17h/19h).
+- **Correctif** : les 3 publications « 1 million de vues… 0 € » n'avaient pas l'étiquette IA (règle obligatoire) → reprogrammées avec l'étiquette aux mêmes heures (IG+FB f2d40f28…, TikTok 7d09f62e…, YouTube ebdbae40…), anciennes annulées.
+- **À signaler** : la vidéo Barcelone n'affiche pas « Publicité · liens affiliés » alors qu'elle renvoie vers un guide en 1er commentaire ; pas d'étiquette IA vérifiable. Pas créée par le pilote : à vérifier par l'utilisateur.
+- Chiffres (30 j) Rythmik : TikTok 184 abonnés, 14 772 vues ; Instagram 8 015 abonnés, portée 5 599 ; YouTube 13 500 abonnés, 10 515 vues, durée moyenne 11 s, +10 abonnés nets ; Facebook portée 6 188. Googjet : TikTok 5 586 vues, Instagram 445 abonnés, Facebook 13 abonnés.
+- Score à 48 h non calculable : les vidéos du 25/12 n'ont pas encore leurs chiffres par post (séries à 0 les 25-26/12, données en retard).
+- Réponses automatiques : 4 règles actives, aucune erreur ; Facebook ne reçoit encore aucun commentaire (normal si la page est calme). 0 réponse envoyée à ce jour.
+- Décisions : rien à changer avant le bilan de lundi ; demain dimanche = post texte Facebook « question du soir » + Jay-Z déjà programmé.
