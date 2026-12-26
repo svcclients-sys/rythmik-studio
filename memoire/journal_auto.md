@@ -47,3 +47,10 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Icônes et mention décalées vers le bas pour ne pas toucher le logo.
 - Nouvel outil **outils/verif_cadrage.py** : vérifie automatiquement qu'aucun texte/logo n'est sous l'interface TikTok/Reels/Shorts (haut, bas, boutons à droite). À lancer sur chaque vidéo avant publication. Il a trouvé « GAZO ET » sous les boutons → marges des textes passées à 130 px.
 - CODE NOIR, bagage, Jay-Z re-rendus et reprogrammés (anciennes versions annulées).
+
+## 26/12 (4h) — Vraies photos
+- Demande utilisateur : vraies photos propres, récentes, visage visible, recadrées avec un look pro.
+- CODE NOIR : photo de Gazo (Papillons de Nuit 2023, Selbymay, CC BY-SA 4.0). Freeze Corleone cache son visage : aucune photo libre exploitable, donc pas de photo de lui.
+- Jay-Z : photo du Sénat de New York (19/05/2025, CC BY 2.0), détourée sur fond studio violet (outils/portrait_pro.py). Refusée : la version « (cropped) », licence contestée, en cours de suppression.
+- Les moments précis (sweat, clip) sont protégés par le droit d'auteur : aucune photo libre, on garde les icônes 3D.
+- Vidéos refaites, reprogrammées aux mêmes heures, crédit photo ajouté au 1er commentaire. Anciennes versions annulées.
