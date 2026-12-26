@@ -14,3 +14,6 @@ voix/
 .env
 **/.env
 voix-reference/
+
+# Cache Python
+__pycache__/
