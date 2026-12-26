@@ -139,11 +139,11 @@ const Icon3D: React.FC<{ name: string; size: number; x: number; y: number; z: nu
 };
 
 const ICON_SLOTS = [
-  { x: 540, y: 580, z: 0, s: 420 },
-  { x: 230, y: 500, z: -260, s: 230 },
-  { x: 850, y: 500, z: -260, s: 230 },
-  { x: 260, y: 820, z: -140, s: 180 },
-  { x: 820, y: 820, z: -140, s: 180 },
+  { x: 540, y: 640, z: 0, s: 400 },
+  { x: 230, y: 580, z: -260, s: 220 },
+  { x: 850, y: 580, z: -260, s: 220 },
+  { x: 260, y: 850, z: -140, s: 160 },
+  { x: 820, y: 850, z: -140, s: 160 },
 ];
 
 // ---------- séquence ----------
@@ -202,8 +202,8 @@ const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
   const word = b.teaser ?? b.text.replace(/\*/g, "").split(/\s+/).slice(0, 2).join(" ");
   return (
     <AbsoluteFill style={{ transform: `scale(${zoom}) rotate(${tilt * 0.3}deg)` }}>
-      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 220, top: 330, width: 640, height: 640, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
-      <div style={{ position: "absolute", left: 120, right: 120, top: 1040, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 108, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
+      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 240, top: 430, width: 600, height: 600, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      <div style={{ position: "absolute", left: 130, right: 130, top: 1040, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 108, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
       <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.6 - k * 0.25) }} />
     </AbsoluteFill>
   );
@@ -222,9 +222,9 @@ const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len 
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
       <AbsoluteFill style={{ perspective: 1400 }}>
-        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 350, top: 340, width: 380, height: 380, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 380, top: 440, width: 320, height: 320, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 90, right: 90, top: 760, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 130, right: 130, top: 760, textAlign: "center" }}>
         <div style={{ transform: `scale(${2.2 - 1.2 * slam})`, opacity: Math.min(1, slam * 2) }}>
           <Text3D text={cfg.hook.top} t={99} size={74} accent={p.accent} deep={p.deep} />
         </div>
@@ -337,9 +337,9 @@ export function makePro(cfg: ProCfg) {
         )}
         {f >= endQ && f < endCard + 10 && <Ending cfg={cfg} t={f - endQ} />}
         {/* logo centré en haut (demande utilisateur 25/12) */}
-        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo.png")} style={{ position: "absolute", left: "50%", top: 206, transform: "translateX(-50%)", height: cfg.brand === "googjet" ? 62 : 100, opacity: 0.95 }} />
+        <Img src={staticFile(cfg.brand === "googjet" ? "brands/googjet-white.png" : "logo-cut.png")} style={{ position: "absolute", left: "50%", top: 206, transform: "translateX(-50%)", height: cfg.brand === "googjet" ? 100 : 200, opacity: 1, filter: "drop-shadow(0 0 18px rgba(255,200,80,0.45)) drop-shadow(0 6px 12px rgba(0,0,0,0.8))" }} />
         {cfg.disclaimer && f >= teaserLen + hookLen && f < endCard && (
-          <div style={{ position: "absolute", left: 130, right: 130, top: 314, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
+          <div style={{ position: "absolute", left: 130, right: 130, top: 412, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.78)", textShadow: "0 2px 8px #000" }}>{cfg.disclaimer}</div>
         )}
         <Finish />
         <AbsoluteFill style={{ zIndex: 10 }}>

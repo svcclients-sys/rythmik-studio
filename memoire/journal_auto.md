@@ -40,3 +40,10 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 **YouTube** : 13,5 k abonnés, vue moyenne 11 s → les 3 premières secondes décident tout.
 **Design corrigé** : logo centré en haut (y=222, 100 px), mention légale centrée, icône d'accroche 380 px, démarrage voix immédiat (fast), icônes 3D agrandies ×4 (EDSR) car sources 256 px floues, rendu CRF 16 + JPEG 100.
 **Règles ajoutées** : 1re phrase = nom d'artiste + fait choc ; 25–35 s ; 4 temps max ; priorité rap FR / rumba congolaise / afro (Nigeria) ; jamais de doublon.
+
+## 26/12 nuit — Logo et outils design
+- Logo détouré avec **rembg (modèle BiRefNet, gratuit)** : public/logo-cut.png, **sans la chaîne** (demande utilisateur). Version avec chaîne gardée : logo-cut-avec-chaine.png.
+- Logo affiché 200 px (au lieu de 100) en haut au centre, lueur dorée ; aussi sur l'écran de fin. Googjet 100 px.
+- Icônes et mention décalées vers le bas pour ne pas toucher le logo.
+- Nouvel outil **outils/verif_cadrage.py** : vérifie automatiquement qu'aucun texte/logo n'est sous l'interface TikTok/Reels/Shorts (haut, bas, boutons à droite). À lancer sur chaque vidéo avant publication. Il a trouvé « GAZO ET » sous les boutons → marges des textes passées à 130 px.
+- CODE NOIR, bagage, Jay-Z re-rendus et reprogrammés (anciennes versions annulées).

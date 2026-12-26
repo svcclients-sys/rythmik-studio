@@ -42,3 +42,6 @@
 
 ## Thème Rythmik Hits (règle utilisateur du 25/12/2026)
 Rythmik Hits ne parle QUE de musique : artistes, sons, albums, concerts, clashs entre artistes, business et droits de la musique, conseils aux artistes. Aucun autre thème (pas de développement personnel, pas de célébrités/argent hors musique).
+
+## Contrôle cadrage obligatoire (26/12)
+Avant chaque publication : `python3 outils/verif_cadrage.py out/<video>.mp4`. Seul l'éclair blanc d'ouverture (0,5 s) peut être signalé ; tout autre signal = corriger avant de publier. Logo : public/logo-cut.png (détouré, sans chaîne), 200 px, en haut au centre.

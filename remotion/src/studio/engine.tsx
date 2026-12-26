@@ -208,7 +208,7 @@ export const EndCard: React.FC<{ total: number; sources: string; from?: number; 
     <div style={{ position: "absolute", inset: 0, background: `rgba(10,7,5,${0.96 * fade})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 24, opacity: fade, fontFamily: FONT }}>
       {/* appel à l'action principal (structure V4) : une seule action, en premier */}
       {headline && <div style={{ fontWeight: 900, fontSize: 60, lineHeight: 1.1, color: "white", textAlign: "center", maxWidth: 900, transform: `scale(${0.8 + 0.2 * p})`, opacity: p }}>{headline}</div>}
-      <Img src={staticFile("logo.png")} style={{ width: headline ? 220 : 300, transform: `scale(${(0.7 + 0.3 * p) * breathe}) rotate(${Math.sin(k / 9) * 2}deg)` }} />
+      <Img src={staticFile("logo-cut.png")} style={{ width: headline ? 220 : 300, transform: `scale(${(0.7 + 0.3 * p) * breathe}) rotate(${Math.sin(k / 9) * 2}deg)` }} />
       {/* 1. playlist en bio, flèche vers le haut (la bio est en haut du profil) */}
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
         <svg width={70} height={70} viewBox="0 0 70 70" style={{ transform: `translateY(${bob}px)` }}>
