@@ -24,7 +24,12 @@ export type ProBeat = {
   sfx?: Sfx; // son à l'entrée (sinon transition douce)
   poll?: [string, string]; // question d'interaction à deux choix
   teaser?: string; // 1 à 2 mots pour le flash du teaser
+  photos?: Photo[]; // 1 ou 2 vraies photos (remplacent les icônes de la séquence)
 };
+
+// Vraie photo LIBRE DE DROITS (outils/photo_libre.py : CC0, CC BY, CC BY-SA uniquement), dans public/photos.
+// Le crédit s'affiche en petit sur la photo ET va en 1er commentaire. Jamais d'enfants, de paparazzi ni de vie privée.
+export type Photo = { src: string; credit: string; focus?: string /* object-position, ex. "50% 25%" */ };
 
 export type VWord = { t: string; s: number; e: number }; // mot prononcé, secondes depuis le début du fichier voix
 
@@ -34,7 +39,7 @@ export type ProCfg = {
   palette: { bg: string; bg2: string; accent: string; glow: string; deep: string };
   music: string; // fichier dans public/sons/kit
   musicVol?: number;
-  hook: { top: string; accent: string; icon: string };
+  hook: { top: string; accent: string; icon: string; photos?: Photo[] };
   beats: ProBeat[];
   ending: { question: string; sub: string; icons: string[] };
   cta: { label: string; site: string };
@@ -146,6 +151,31 @@ const ICON_SLOTS = [
   { x: 820, y: 850, z: -140, s: 160 },
 ];
 
+// ---------- carte photo (vraie photo, cadre blanc, entrée 3D, zoom lent, reflet, crédit) ----------
+const PhotoCard: React.FC<{ ph: Photo; cx: number; top: number; w: number; h: number; t: number; delay?: number; tilt?: number; accent: string }> = ({ ph, cx, top, w, h, t, delay = 0, tilt = 0, accent }) => {
+  const tt = t - delay;
+  const k = spring({ frame: tt, fps: FPS, config: { damping: 13, mass: 0.8 } });
+  const zoom = Math.min(1.22, 1.06 + Math.max(0, tt) * 0.0016);
+  const sweep = interpolate(tt, [6, 30], [-1.2, 1.6], clamp);
+  return (
+    <div style={{ position: "absolute", left: cx - w / 2, top, width: w, height: h, opacity: Math.min(1, k * 1.5), transform: `perspective(1400px) rotateY(${(1 - k) * 55}deg) rotate(${tilt + Math.sin(t / 32) * 1.2}deg) scale(${0.55 + 0.45 * k})`, borderRadius: 22, border: "9px solid white", overflow: "hidden", background: "#000", boxShadow: `0 34px 60px rgba(0,0,0,0.65), 0 0 55px ${accent}99` }}>
+      <Img src={staticFile(ph.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: ph.focus ?? "50% 30%", transform: `scale(${zoom})`, filter: "contrast(1.08) saturate(1.12)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(105deg, transparent ${(sweep * 50 + 20).toFixed(1)}%, rgba(255,255,255,0.28) ${(sweep * 50 + 30).toFixed(1)}%, transparent ${(sweep * 50 + 40).toFixed(1)}%)` }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "26px 12px 7px", background: "linear-gradient(0deg, rgba(0,0,0,0.75), transparent)", fontFamily: FONT, fontWeight: 600, fontSize: 15, color: "rgba(255,255,255,0.88)", textAlign: "center" }}>{ph.credit}</div>
+    </div>
+  );
+};
+
+const PhotoGroup: React.FC<{ photos: Photo[]; t: number; accent: string; top: number; one: [number, number]; two: [number, number] }> = ({ photos, t, accent, top, one, two }) =>
+  photos.length === 1 ? (
+    <PhotoCard ph={photos[0]} cx={540} top={top} w={one[0]} h={one[1]} t={t} tilt={-2} accent={accent} />
+  ) : (
+    <>
+      <PhotoCard ph={photos[0]} cx={540 - two[0] / 2 - 4} top={top + 10} w={two[0]} h={two[1]} t={t} tilt={-5} accent={accent} />
+      <PhotoCard ph={photos[1]} cx={540 + two[0] / 2 + 4} top={top} w={two[0]} h={two[1]} t={t} delay={5} tilt={5} accent={accent} />
+    </>
+  );
+
 // ---------- séquence ----------
 const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = ({ b, t, len, cfg }) => {
   const p = cfg.palette;
@@ -159,12 +189,13 @@ const BeatView: React.FC<{ b: ProBeat; t: number; len: number; cfg: ProCfg }> = 
     <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) scale(${1 + out * 0.35})`, opacity: 1 - out, filter: out > 0 ? `blur(${out * 14}px)` : undefined }}>
       <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: "50% 40%" }}>
         <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `rotateX(${camX}deg) rotateY(${camY}deg)` }}>
-          {b.icons.slice(0, ICON_SLOTS.length).map((n, i) => {
+          {!b.photos && b.icons.slice(0, ICON_SLOTS.length).map((n, i) => {
             const s = ICON_SLOTS[b.icons.length === 1 ? 0 : i];
             return <Icon3D key={n + i} name={n} size={s.s} x={s.x} y={s.y} z={s.z} t={t} delay={2 + i * 4} glow={i === 0 ? p.accent : p.glow} spin={i === 0} />;
           })}
         </AbsoluteFill>
       </AbsoluteFill>
+      {b.photos && <PhotoGroup photos={b.photos} t={t} accent={p.accent} top={430} one={[430, 500]} two={[340, 440]} />}
       <div style={{ position: "absolute", left: 130, right: 130, top: 960, textAlign: "center" }}>
         {b.kicker && (
           <div style={{ display: "inline-block", marginBottom: 22, fontFamily: FONT, fontWeight: 900, fontSize: 38, letterSpacing: 4, color: "#111", background: p.accent, padding: "8px 26px", borderRadius: 10, transform: `scale(${spring({ frame: t, fps: FPS, config: { damping: 14 } })})`, boxShadow: `0 0 30px ${p.accent}88` }}>{b.kicker}</div>
@@ -202,7 +233,11 @@ const Teaser: React.FC<{ cfg: ProCfg; t: number }> = ({ cfg, t }) => {
   const word = b.teaser ?? b.text.replace(/\*/g, "").split(/\s+/).slice(0, 2).join(" ");
   return (
     <AbsoluteFill style={{ transform: `scale(${zoom}) rotate(${tilt * 0.3}deg)` }}>
-      <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 240, top: 430, width: 600, height: 600, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      {b.photos ? (
+        <Img src={staticFile(b.photos[0].src)} style={{ position: "absolute", left: 250, top: 420, width: 580, height: 600, objectFit: "cover", objectPosition: b.photos[0].focus ?? "50% 30%", borderRadius: 20, border: "8px solid white", transform: `rotate(${tilt * 0.5}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      ) : (
+        <Img src={ico(b.icons[0])} style={{ position: "absolute", left: 240, top: 430, width: 600, height: 600, transform: `rotate(${tilt}deg)`, filter: `drop-shadow(${split}px 0 0 rgba(255,0,60,0.8)) drop-shadow(-${split}px 0 0 rgba(0,200,255,0.8))` }} />
+      )}
       <div style={{ position: "absolute", left: 130, right: 130, top: 1040, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 108, lineHeight: 1, color: "white", textTransform: "uppercase", letterSpacing: -2, textShadow: `${split}px 0 0 rgba(255,0,60,0.85), -${split}px 0 0 rgba(0,200,255,0.85), 0 10px 30px rgba(0,0,0,0.8)` }}>{word}</div>
       <AbsoluteFill style={{ background: "white", opacity: Math.max(0, 0.6 - k * 0.25) }} />
     </AbsoluteFill>
@@ -222,7 +257,11 @@ const Hook: React.FC<{ cfg: ProCfg; t: number; len?: number }> = ({ cfg, t, len 
   return (
     <AbsoluteFill style={{ transform: `translate(${shake * Math.sin(t * 2.7)}px, ${shake * Math.cos(t * 3.1)}px) scale(${1 + out * 0.3})`, opacity: 1 - out }}>
       <AbsoluteFill style={{ perspective: 1400 }}>
-        <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 380, top: 440, width: 320, height: 320, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+        {cfg.hook.photos ? (
+          <PhotoGroup photos={cfg.hook.photos} t={t} accent={p.accent} top={428} one={[300, 320]} two={[262, 318]} />
+        ) : (
+          <Img src={ico(cfg.hook.icon)} style={{ position: "absolute", left: 380, top: 440, width: 320, height: 320, transform: `rotateY(${Math.sin(t / 10) * 25}deg) scale(${slam})`, filter: `drop-shadow(0 0 60px ${p.accent})` }} />
+        )}
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 130, right: 130, top: 760, textAlign: "center" }}>
         <div style={{ transform: `scale(${2.2 - 1.2 * slam})`, opacity: Math.min(1, slam * 2) }}>

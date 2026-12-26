@@ -57,7 +57,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 3. **Voix** : ElevenLabs, flow DBEqbyLqN97Kfs3IhKAX, voix oS9I1bxYosspiVgAAHde, modèle eleven_v4, 1 prise par ligne, plus une ligne `endcard` : « Playlist dispo en bio. Abonne-toi sur YouTube, et rendez-vous sur www.rythmikhits.com. » (Googjet : www.googjet.com). Toujours « Googjet », jamais « Google jet ».
 4. **Traitement** : chaîne ffmpeg de MEMOIRE.md (×1,25), horodatage mot à mot `(t − début) / 1,25`.
 5. **Contrôle voix** : Whisper small (fr) sur chaque ligne avec 200 ms de silence ajouté. Mot douteux → Whisper medium. Mot mal prononcé → réécrire la phrase autrement et régénérer (maximum 2 essais, sinon reformuler sans ce mot).
-6. **Épisode** : `remotion/src/episodes/auto-AAAAMMJJ-<slug>/` sur le modèle de `pro-jayz`, enregistré dans `src/Root.tsx`. Icônes 3D uniquement, **aucune photo de personne réelle**.
+6. **Épisode** : `remotion/src/episodes/auto-AAAAMMJJ-<slug>/` sur le modèle de `pro-jayz`, enregistré dans `src/Root.tsx`. Icônes 3D + **vraies photos libres de l'artiste** quand elles existent (voir « Photos réelles » dans REGLES_PRODUCTION.md).
 7. **Rendu** : `npx remotion render src/index.ts <Id> out/<slug>.mp4 --concurrency=4 --crf=20 --log=error`.
 8. **Contrôle image** : planche contact 16 images avec les lignes de zone sûre (220 px, 1480 px, 960 px). Rien ne dépasse, aucun « ? » seul en début de ligne. Sinon corriger et refaire le rendu.
 
@@ -86,7 +86,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 
 ## Interdits absolus (même en automatique)
 - Affirmer qu'un artiste appartient à une société secrète, a fait un pacte, a commis un crime ou est malade.
-- Photo d'une personne réelle, photo des filles de Fally, photo de paparazzi.
+- Photo non libre (presse, Instagram, Getty, capture de clip), photo d'enfant (filles de Fally, Blue Ivy…), photo de paparazzi ou de vie privée, photo floue ou visage caché.
 - Chanson protégée dans le rendu.
 - Montage financier illégal ; tout sujet fiscal finit par « Ceci n'est pas un conseil fiscal, parle à un expert-comptable ».
 - Publier sur le profil Djos ; payer quoi que ce soit hors crédits ElevenLabs déjà inclus dans l'abonnement.

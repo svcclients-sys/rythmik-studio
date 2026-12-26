@@ -45,3 +45,12 @@ Rythmik Hits ne parle QUE de musique : artistes, sons, albums, concerts, clashs 
 
 ## Contrôle cadrage obligatoire (26/12)
 Avant chaque publication : `python3 outils/verif_cadrage.py out/<video>.mp4`. Seul l'éclair blanc d'ouverture (0,5 s) peut être signalé ; tout autre signal = corriger avant de publier. Logo : public/logo-cut.png (détouré, sans chaîne), 200 px, en haut au centre.
+
+## Photos réelles (demande utilisateur 26/12)
+- L'utilisateur veut de **vraies photos propres, récentes, visage visible**, recadrées avec un look pro.
+- Source : Wikimedia Commons uniquement, licences CC0 / CC BY / CC BY-SA. Vérifier sur la page du fichier : licence, auteur, date, et **pas de demande de suppression** (« nominated for deletion » = refusée).
+- Refuser : photo floue, visage caché, trop ancienne s'il en existe une plus récente, photo avec un enfant, photo de presse/agence, capture de clip ou d'émission (droits d'auteur, même pour « le moment exact »).
+- Téléchargement : passer par thumb.wikimedia.org (largeur 1280px, parenthèses encodées %28 %29) ; commons.wikimedia.org renvoie souvent 429.
+- Look pro : `python3 outils/portrait_pro.py` (recadrage, agrandissement IA ×4, détourage BiRefNet, fond studio aux couleurs de la vidéo, fondu bas). Si la photo de scène est déjà belle, simple recadrage.
+- Dans la vidéo : champ `photos` (accroche ou séquence) du moteur Pro ; crédit court affiché sur la photo + crédit complet en 1er commentaire.
+- Le « moment exact » d'un sujet (sweat, clip, interview) n'est montré en photo que s'il existe une photo libre de ce moment ; sinon icône 3D.

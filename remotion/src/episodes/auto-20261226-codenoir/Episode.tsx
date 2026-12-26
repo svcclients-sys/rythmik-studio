@@ -4,14 +4,14 @@ import words from "./words11.json";
 
 // Rythmik Hits · Sujet du moment (pilote auto, 26/12/2026) : « CODE NOIR » de Gazo et Freeze Corleone a fuité avant sa sortie.
 // Faits : sortie annoncée le 25/12/2026 (Culturap, Radio Fuego, Homie Seeds) ; fuite de morceaux sur X le lundi 21/12 (selon Rap2France, source unique → attribuée).
-// Aucune photo des artistes. Aucun avis sur le contenu des textes. Conseils généraux aux artistes.
+// Photo libre pro de Gazo (Papillons de Nuit 2023, Wikimedia Commons ; Freeze Corleone cache son visage, aucune photo libre exploitable), crédit affiché + 1er commentaire (demande utilisateur 26/12). Aucun avis sur le contenu des textes. Conseils généraux aux artistes.
 export const { Component: AutoCodeNoir, FRAMES: AUTO_CODENOIR_FRAMES } = makePro({
   brand: "rythmikhits",
   fast: true,
   palette: { bg: "#050608", bg2: "#1A1F2B", accent: "#FF4D4D", glow: "#FFC94D", deep: "#2A0A0A" },
   music: "musique_trap.mp3",
   musicVol: 0.45,
-  hook: { top: "L'album de Gazo et Freeze Corleone", accent: "a fuité avant sa sortie !", icon: "warning" },
+  hook: { top: "L'album de Gazo et Freeze Corleone", accent: "a fuité avant sa sortie !", icon: "warning", photos: [{ src: "photos/gazo-2023.jpg", credit: "Photo : Selbymay · CC BY-SA 4.0 (recadrée)", focus: "50% 12%" }] },
   beats: [
     { id: "annonce", kicker: "LA SORTIE", text: "*CODE NOIR*, leur album commun, annoncé pour le *25 décembre*", icons: ["optical_disk", "calendar", "studio_microphone"], teaser: "CODE NOIR" },
     { id: "fuite", kicker: "SELON RAP2FRANCE", text: "Des morceaux circulent sur X dès le *lundi 21*", icons: ["mobile_phone", "police_car_light", "broken_chain"], teaser: "LA FUITE", hit: true },
