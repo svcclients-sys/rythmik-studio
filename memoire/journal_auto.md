@@ -100,3 +100,4 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Réponses automatiques : TikTok 1 réponse, YouTube 2 réponses, Instagram 3 commentaires déclenchés mais 0 message envoyé (à surveiller), Facebook rien reçu. Aucune erreur.
 - Toujours en attente de l'utilisateur : mention « Publicité · liens affiliés » sur la vidéo Barcelone.
 - Bilan hebdo demain lundi.
+- 27/12 (11h) : mention « Publicité · liens affiliés » ajoutée sur Barcelone (validée par l'utilisateur) : Facebook ✔, YouTube ✔ (+ placement de produit payé + étiquette IA). X refusé (édition impossible après le délai, sans X Premium). Instagram, TikTok, Pinterest : légende non modifiable une fois publiée.
