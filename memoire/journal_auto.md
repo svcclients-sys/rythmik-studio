@@ -92,3 +92,11 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Score à 48 h non calculable : les vidéos du 25/12 n'ont pas encore leurs chiffres par post (séries à 0 les 25-26/12, données en retard).
 - Réponses automatiques : 4 règles actives, aucune erreur ; Facebook ne reçoit encore aucun commentaire (normal si la page est calme). 0 réponse envoyée à ce jour.
 - Décisions : rien à changer avant le bilan de lundi ; demain dimanche = post texte Facebook « question du soir » + Jay-Z déjà programmé.
+
+## 27/12 (10h55) — Passage quotidien du pilote (dimanche)
+- Pause : non. Dimanche = post texte Facebook uniquement → « Question du soir : un seul album pour toute ta vie ? » programmé à 21h30 (page Rythmik Hits, job 8c704171…). Aucune vidéo créée.
+- Déjà programmé : Jay-Z « Rumeur ou réalité ? » IG+FB 18h, TikTok 20h, YouTube 21h (étiquettes IA présentes).
+- Chiffres 30 j Rythmik : TikTok 188 abonnés (+4), 16 482 vues ; Instagram 8 017 abonnés, portée 5 804 (pic 296 le 26/12) ; YouTube 10 656 vues, +12 abonnés nets, durée moyenne 11 s ; Facebook portée 6 640, 551 le 26-27/12 (meilleure journée depuis le 09/12).
+- Réponses automatiques : TikTok 1 réponse, YouTube 2 réponses, Instagram 3 commentaires déclenchés mais 0 message envoyé (à surveiller), Facebook rien reçu. Aucune erreur.
+- Toujours en attente de l'utilisateur : mention « Publicité · liens affiliés » sur la vidéo Barcelone.
+- Bilan hebdo demain lundi.
