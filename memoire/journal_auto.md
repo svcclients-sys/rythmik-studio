@@ -102,3 +102,5 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Bilan hebdo demain lundi.
 - 27/12 (11h) : mention « Publicité · liens affiliés » ajoutée sur Barcelone (validée par l'utilisateur) : Facebook ✔, YouTube ✔ (+ placement de produit payé + étiquette IA). X refusé (édition impossible après le délai, sans X Premium). Instagram, TikTok, Pinterest : légende non modifiable une fois publiée.
 - 27/12 : commentaire « Publicité · liens affiliés » publié sous Barcelone sur Instagram et TikTok (validé par l'utilisateur).
+- 27/12 (14h) ⚠️ ERREUR découverte : « 1 million de vues… 0 € » publiée EN DOUBLE le 26/12 sur Instagram, Facebook et TikTok. Les anciennes versions sans étiquette IA (jobs d24c8833 IG+FB, a7ddce2c TikTok) sont parties malgré l'annulation (annulation trop tardive / coupée par un redémarrage). Doublons : IG 17948774112399903, FB reel 4595125114074108, TikTok 7723689645040602407. Suppression proposée à l'utilisateur.
+  Leçon : après chaque cancel_scheduled, relire list_scheduled pour vérifier que le job a vraiment disparu.
