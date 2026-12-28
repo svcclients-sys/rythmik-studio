@@ -69,3 +69,5 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 - 25/12/2026 : l'utilisateur autorise la création et la publication automatiques + réponses automatiques. Procédure : AUTOPILOTE.md ; journal : memoire/journal_auto.md.
 - Meilleures heures (Paris) : Rythmik Hits TikTok 20 h, Instagram 18 h, YouTube 21 h, Facebook sans données (18 h). Googjet TikTok 19 h, Instagram 17 h, YouTube et Facebook sans données (17 h).
 - 25/12/2026 : Rythmik Hits = uniquement des sujets musique (règle utilisateur).
+
+- 28/12 : bilan hebdo n°1 (memoire/bilan_2026-12-28.md). Leçon : un vrai artiste + fait choc dès la 1re phrase ; les sujets « argent » abstraits sont les flops. Heures confirmées : IG 18h, TikTok 20h, YouTube 21h. Vidéo Orelsan (Accor Arena) programmée.

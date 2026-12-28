@@ -104,3 +104,12 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - 27/12 : commentaire « Publicité · liens affiliés » publié sous Barcelone sur Instagram et TikTok (validé par l'utilisateur).
 - 27/12 (14h) ⚠️ ERREUR découverte : « 1 million de vues… 0 € » publiée EN DOUBLE le 26/12 sur Instagram, Facebook et TikTok. Les anciennes versions sans étiquette IA (jobs d24c8833 IG+FB, a7ddce2c TikTok) sont parties malgré l'annulation (annulation trop tardive / coupée par un redémarrage). Doublons : IG 17948774112399903, FB reel 4595125114074108, TikTok 7723689645040602407. Suppression proposée à l'utilisateur.
   Leçon : après chaque cancel_scheduled, relire list_scheduled pour vérifier que le job a vraiment disparu.
+
+## Lundi 28/12/2026 — pilote auto
+- Pause : non. ElevenLabs : 11 265 / 131 000 caractères utilisés avant le jour (+~200) → OK.
+- Veille : Tiakola (bousculade de Yaoundé) écarté (drame, faits encore mouvants) ; Fally Ipupa Abidjan écarté (chiffres de foule contradictoires). **Choisi : Orelsan, record de 15 concerts à l'Accor Arena (9→28/12)**, vérifié sur 3 sources (page Accor Arena, Radioactu 09/12, Vibration 03/12).
+- Voix : 6 répliques, clone ×1,25, contrôle Whisper OK. Photos : Selbymay, Papillons de nuit 2023, CC BY-SA 4.0 (P2N2023Orelsan_01 et _04), recadrées, crédit à l'écran + 1er commentaire.
+- Épisode `auto-20261228-orelsan` (AutoOrelsan), 30,6 s, cadrage OK (verif_cadrage + planche 16 images).
+- Programmé sur **default** avec étiquette IA : IG+FB 18h (job 105bd163…), TikTok 20h (3e6f1371…), YouTube 21h (c849fbc5…). Vérifié par list_scheduled (3 jobs, aucun doublon).
+- Bilan hebdo écrit : memoire/bilan_2026-12-28.md.
+- À surveiller : AutoDM Instagram (4 déclenchements, 0 envoi). Doublons « 1 million de vues » du 26/12 : suppression toujours en attente de l'accord de l'utilisateur.
