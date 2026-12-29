@@ -113,3 +113,24 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
 - Programmé sur **default** avec étiquette IA : IG+FB 18h (job 105bd163…), TikTok 20h (3e6f1371…), YouTube 21h (c849fbc5…). Vérifié par list_scheduled (3 jobs, aucun doublon).
 - Bilan hebdo écrit : memoire/bilan_2026-12-28.md.
 - À surveiller : AutoDM Instagram (4 déclenchements, 0 envoi). Doublons « 1 million de vues » du 26/12 : suppression toujours en attente de l'accord de l'utilisateur.
+
+## Mardi 29/12/2026 (pilote auto)
+- **Chiffres de la veille (Orelsan, 28/12)** :
+  - TikTok : 1 790 vues, 43 j'aime, 1 commentaire, 4 favoris, 0 abonné, visionnage moyen 3,04 s, 20 % des spectateurs restent à 3 s. Score ≈ 33.
+  - Instagram : 129 vues, 7 j'aime, 1 commentaire, 59 % de spectateurs qui passent. Score ≈ 93.
+  - YouTube : LQcaXFj9eMU, publié avec ~11 h de retard (quota YouTube probable).
+  - Facebook : job IG+FB 105bd163 échoué sans erreur claire. Reprogrammé sur FB seul à 12:30 (job 52aacf7b), texte au passé.
+- **Décision** : l'accroche perd 80 % des gens en 3 s. Mettre une question choc et un visuel fort dès la 1re seconde. Tupac : fantôme + « Rumeur ou réalité ? » immédiat.
+- **Rythmik (default)** : « Tupac serait encore vivant ? » Rumeur ou réalité Ép. 2. Look néon rouge, musique mystere2, icônes seules (aucune photo libre et nette de Tupac sur Commons).
+  - Sources : Wikipédia EN « Tupac Shakur » et « The Don Killuminati », Booska-P 13/09/2016. Aucun nombre d'albums posthumes (les sources ne s'accordent pas).
+  - Programmé : IG 18:00 (6308563…), FB 18:00 (8070495…), TikTok 20:00 (70a8d8e…), YouTube 21:00 (2d661b7…).
+- **Googjet (@Rythmik)** : « En Europe, ton forfait comme chez toi » (roaming). Look **papier**, photos Madrid et Helsinki (CC BY-SA).
+  - Sources : Commission européenne et Your Europe. Suisse non citée.
+  - Programmé : IG+YouTube 17:00 (cc7ac41…), FB 17:00 (c621cec…), TikTok 19:00 (b9b29ca…, brandContentToggle).
+- **Contrôles** :
+  - Voix vérifiée avec Whisper medium : OK.
+  - Cadrage : textes dans la zone sûre. Seuls la texture papier et les filets de bord sont signalés. Sous-titres de fin raccourcis pour éviter un « ? » orphelin.
+- **Problèmes à suivre** :
+  - autoDM IG : 0 message envoyé.
+  - YouTube en retard.
+  - Doublons « 1 million de vues… 0 € » : suppression toujours en attente de l'accord de l'utilisateur.
