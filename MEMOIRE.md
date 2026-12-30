@@ -72,3 +72,4 @@ Il ne contient aucune donnée personnelle : ni e-mail, ni contenu des fichiers d
 
 - 28/12 : bilan hebdo n°1 (memoire/bilan_2026-12-28.md). Leçon : un vrai artiste + fait choc dès la 1re phrase ; les sujets « argent » abstraits sont les flops. Heures confirmées : IG 18h, TikTok 20h, YouTube 21h. Vidéo Orelsan (Accor Arena) programmée.
 - 29/12 : Tupac (Rumeur ou réalité Ép. 2, néon) + Googjet roaming (look papier) programmés ; Orelsan FB reprogrammé 12:30 après échec ; accroche à renforcer (20 % restent à 3 s).
+- 30/12 : Booba défie Oli (polémique, photos libres) programmé ; Tupac YouTube reposté 12:00 après limite quota Upload-Post ; rétention 1re seconde toujours ~50 %.

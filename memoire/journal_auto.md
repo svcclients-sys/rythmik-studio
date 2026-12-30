@@ -134,3 +134,40 @@ Décisions appliquées : moteur Pro option `fast: true` (teaser 3 images/flash, 
   - autoDM IG : 0 message envoyé.
   - YouTube en retard.
   - Doublons « 1 million de vues… 0 € » : suppression toujours en attente de l'accord de l'utilisateur.
+
+## Mercredi 30/12/2026 (pilote auto)
+
+**Chiffres de la veille**
+- Tupac (Rumeur ou réalité, épisode 2) :
+  - TikTok : 732 vues, 4 j'aime, 4 favoris, +1 abonné, 3,21 s de visionnage moyen. Il reste 48 % de spectateurs à 1 s et 21 % à 3 s. Score ≈ (0 + 3 + 12 + 4 + 5) / 732 × 1000 ≈ 33.
+  - Instagram : 61 vues, 1 j'aime, 1 commentaire, 1 enregistrement, 63 % de spectateurs qui passent la vidéo.
+  - Facebook : publié à 18h.
+  - YouTube : ÉCHEC. La limite quotidienne YouTube d'Upload-Post (partagée par tous ses clients) a été atteinte. Republié aujourd'hui à 12:00 (job 1f8a347b).
+- Googjet (forfait en Europe) :
+  - TikTok : 502 vues, 1,88 s de visionnage moyen. Il reste 42 % de spectateurs à 1 s.
+  - Instagram : 5 vues.
+  - YouTube : 8 vues.
+  - Facebook : publié.
+  - Le format « conseil roaming » fonctionne mal : il faut une accroche plus concrète (un prix, une anecdote).
+- Orelsan sur Facebook : bien publié le 29/12 à 12:30 (reel 30070264969304319).
+
+**Décision**
+- Le problème vient toujours de la 1re seconde : la moitié des gens partent. Aujourd'hui, j'ai mis une vraie photo de l'artiste dès l'accroche et un sujet chaud (clash d'actualité).
+- Piste moteur, à faire : faire démarrer l'aperçu rapide du début sur la photo et la question, plutôt que sur un mot ou une icône.
+
+**Rythmik (profil default)**
+- Sujet : « Booba défie Oli » (polémique du mercredi), avec photos libres de Booba (Arnaud.scherer) et de Bigflo & Oli (Alexianebreton), sous licence CC BY-SA.
+- Source unique attribuée : Rap2France, 29 et 30/12 (stories Instagram relayées). Aucune insulte ni aucun pronostic repris.
+- Programmé :
+  - Instagram 18:00 (bc0b60bb) ;
+  - Facebook 18:00 (17f17254) ;
+  - TikTok 20:00 (25d102fb) ;
+  - YouTube 21:00 (2ff92197).
+
+**Contrôles**
+- Voix vérifiée avec Whisper medium : OK.
+- Outil de vérification du cadrage : OK, aucun élément dans les zones cachées.
+
+**Problèmes**
+- Limite YouTube d'Upload-Post : deux publications YouTube sont prévues aujourd'hui, avec un risque de nouvel échec.
+- Doublons « 1 million de vues… 0 € » : toujours en attente de l'accord de l'utilisateur.
