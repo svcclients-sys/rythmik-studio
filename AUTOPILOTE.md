@@ -49,10 +49,10 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 
 **Veille obligatoire chaque jour avant de choisir le sujet** (sans Firecrawl ni vidIQ, retirés par l'utilisateur le 25/12/2026) : WebSearch « actu rap / afro / clash / buzz musique » des dernières 48 h, pages lues avec WebFetch, et les vidéos qui marchent le mieux sur nos comptes (Upload-Post get_analytics / get_post_analytics). Si un sujet explose (beaucoup de vues en peu de temps), il **remplace** la rubrique du jour.
 
-**Polémiques** : on raconte ce qui s'est passé et ce que chacun a dit, avec sources et citations exactes ; on ne prend pas parti, on ne relaie aucune accusation non prouvée (crime, maladie, vie privée), on n'insulte personne, et on pose la question « Et toi, t'en penses quoi ? ». Pas de mineur, pas de personne privée.
+**Polémiques** : on raconte ce qui s'est passé et ce que chacun a dit, sources vérifiées en privé (jamais citées publiquement) ; on ne prend pas parti, on ne relaie aucune accusation non prouvée (crime, maladie, vie privée), on n'insulte personne, et on pose la question « Et toi, t'en penses quoi ? ». Pas de mineur, pas de personne privée.
 
 ### 3. Créer
-1. **Recherche** : au moins 2 sources fiables pour chaque fait (WebSearch + WebFetch). Un fait à une seule source est attribué (« selon… »). Rien d'inventé.
+1. **Recherche** : au moins 2 sources fiables pour chaque fait (WebSearch + WebFetch). Un fait à une seule source est formulé prudemment (« il dit… », « d'après lui… »), sans jamais nommer le média. Rien d'inventé.
 2. **Script** : structure obligatoire (teaser rapide, question choc, cloche « ACTIVE LA CLOCHE », 3-4 explications, sondage « 1 ou 2 » au milieu, question finale). Phrases courtes.
 3. **Voix** : ElevenLabs, flow DBEqbyLqN97Kfs3IhKAX, voix oS9I1bxYosspiVgAAHde, modèle eleven_v4, 1 prise par ligne, plus une ligne `endcard` : « Playlist dispo en bio. Abonne-toi sur YouTube, et rendez-vous sur www.rythmikhits.com. » (Googjet : www.googjet.com). Toujours « Googjet », jamais « Google jet ».
 4. **Traitement** : chaîne ffmpeg de MEMOIRE.md (×1,25), horodatage mot à mot `(t − début) / 1,25`.
@@ -64,7 +64,7 @@ Toutes les autres règles de REGLES_PRODUCTION.md et MEMOIRE.md restent obligato
 ### 4. Publier
 - create_media_upload → PUT → complete_media_upload → upload_video avec `scheduledDate` le jour même, `timezone: Europe/Paris`.
 - Rythmik Hits : Instagram + Facebook 18 h (Reels), TikTok 20 h, YouTube Shorts 21 h. Googjet : Instagram + Facebook + YouTube 17 h, TikTok 19 h.
-- Description : accroche + question + « 🎧 Playlist dispo en bio · ▶️ YouTube @rythmikhits · www.rythmikhits.com » + **5 hashtags**. Sources dans `firstComment`, jamais à l'écran.
+- Description : accroche + question + « 🎧 Playlist dispo en bio · ▶️ YouTube @rythmikhits · www.rythmikhits.com » + **5 hashtags**. **Aucune source publiée nulle part** (ni à l'écran, ni dans la voix, ni en légende, ni en commentaire) : les sources restent privées, uniquement dans `memoire/journal_auto.md`. Pas de `firstComment` avec sources.
 - Mention IA : `tiktokIsAiGenerated: true`, `youtubeContainsSyntheticMedia: true`.
 - Googjet : « Publicité · liens affiliés » dans la description, `brandContentToggle: true` sur TikTok, `youtubeHasPaidProductPlacement: true`.
 - Vérifier avec `list_scheduled` que chaque créneau existe.

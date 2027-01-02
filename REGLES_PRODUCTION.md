@@ -33,8 +33,8 @@
 - La voix de référence n'est jamais envoyée à un service extérieur.
 
 ## Faits et publication
-- Aucun fait inventé. Un fait qui n'a qu'une seule source est attribué à cette source. Aucune spéculation sur une arrestation, une condamnation ou une maladie.
-- Les sources vont dans le **premier commentaire**, jamais à l'écran.
+- Aucun fait inventé. Un fait qui n'a qu'une seule source est formulé prudemment, sans nommer le média. Aucune spéculation sur une arrestation, une condamnation ou une maladie.
+- **Règle utilisateur 30/12/2026 : on ne diffuse JAMAIS nos sources** — ni dans la vidéo (texte ou voix), ni en commentaire, ni dans la légende. Elles sont gardées en privé (journal). Pas de « selon [média] », pas de « Voix générée par IA » en commentaire (les étiquettes IA des plateformes restent activées). Pas de crédit photo à l'écran : tant que l'utilisateur n'a pas tranché, pas de photo sous licence qui exige un crédit.
 - La description compte 5 hashtags et inclut « playlist dispo en bio » et @rythmikhits.
 - Googjet porte la mention « Publicité · liens affiliés » (« Contenu de marque » sur TikTok).
 - **Publication automatique autorisée depuis le 25/12/2026** pour Rythmik Hits et Googjet (jamais le profil Djos), selon AUTOPILOTE.md et ses garde-fous. Avant cette date : l'utilisateur validait chaque post.

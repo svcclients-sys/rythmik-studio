@@ -41,6 +41,7 @@ import { AutoOrelsan, AUTO_ORELSAN_FRAMES } from "./episodes/auto-20261228-orels
 import { AutoTupac, AUTO_TUPAC_FRAMES } from "./episodes/auto-20261229-tupac/Episode";
 import { AutoRoaming, AUTO_ROAMING_FRAMES } from "./episodes/auto-20261229-roaming/Episode";
 import { AutoBooba, AUTO_BOOBA_FRAMES } from "./episodes/auto-20261230-booba/Episode";
+import { AutoAlbums, AUTO_ALBUMS_FRAMES } from "./episodes/auto-20270102-albums/Episode";
 import { AutoBagage, AUTO_BAGAGE_FRAMES } from "./episodes/auto-20261226-bagage/Episode";
 import { ProRetard, PRO_RETARD_FRAMES } from "./episodes/pro-retard/Episode";
 import { PiloteRome30, PILOTE_ROME_30_FRAMES } from "./episodes/pilote-rome-30/Episode";
@@ -96,6 +97,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="AutoTupac" component={AutoTupac} durationInFrames={AUTO_TUPAC_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="AutoRoaming" component={AutoRoaming} durationInFrames={AUTO_ROAMING_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="AutoBooba" component={AutoBooba} durationInFrames={AUTO_BOOBA_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="AutoAlbums" component={AutoAlbums} durationInFrames={AUTO_ALBUMS_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="AutoBagage" component={AutoBagage} durationInFrames={AUTO_BAGAGE_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="ProRetard" component={ProRetard} durationInFrames={PRO_RETARD_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="GjRome30" component={GjRome30} durationInFrames={GJ_ROME_30_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ variant: "nuit" as const }} />
